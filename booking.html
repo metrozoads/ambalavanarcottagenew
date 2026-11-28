@@ -786,7 +786,7 @@ function header(g, title, no, dateStr){
   g.fillStyle = "#0F766E"; g.fillRect(0, 0, 1240, 14);
   try { g.drawImage(logoImg, M, 60, 110, 110); } catch (e) {}
   txt(g, B.name, M + 130, 98, { w: 800, s: 34 });
-  txt(g, "Prop. " + B.legalName, M + 130, 132, { s: 20, c: "#5B6878" });
+  if (B.legalName) txt(g, "Prop. " + B.legalName, M + 130, 132, { s: 20, c: "#5B6878" });
   txt(g, B.address1, M + 130, 160, { s: 20, c: "#5B6878" });
   txt(g, B.address2, M + 130, 186, { s: 20, c: "#5B6878" });
   txt(g, "GSTIN: " + B.gstin + "   ·   State: " + B.stateName + " (" + B.stateCode + ")", M + 130, 216, { w: 700, s: 20 });

@@ -12,14 +12,14 @@ window.SAC = {
   apiUrl: "https://ambalavanarcottageapp.onrender.com",
 
   /* --- Payment ------------------------------------------------------- */
-  upiId: "metrotamilchannel-3@okicici",
-  upiName: "Sri Ambalavanar Cottage",
+  upiId: "EZE0452502@CUB",          // City Union Bank merchant UPI (from the cottage QR stand)
+  upiName: "SRI AMBALAVANAR COTTAGE",
   holdMinutes: 10,          // how long a room stays locked while the guest pays
 
   /* --- Cottage details on the GST invoice ----------------------------- */
   business: {
     name: "Sri Ambalavanar Cottage",
-    legalName: "Meena Anandhakumar",
+    legalName: "",          // owner name is not shown on the invoice
     gstin: "33EDFPM7582D1ZG",
     stateCode: "33",
     stateName: "Tamil Nadu",
