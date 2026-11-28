@@ -351,18 +351,18 @@ const W = {
     lgFree:"Free", lgSel:"Your choice", lgHold:"On hold (someone is paying)", lgBooked:"Booked",
     left:"LEFT", right:"RIGHT", corridor:"CORRIDOR", stairs:"STAIRS", reception:"RECEPTION", stairsUp:"STAIRS FROM RECEPTION", entrance:"ENTRANCE ▶", hk:"Housekeeping", shop:"Photo shop", swipe:"Swipe sideways to see all rooms →", upStairs:"Up the stairs from reception", endCorr:"End of corridor",
     free:"free", of:"of", from:"from", selected:"selected", booked:"Booked", onhold:"On hold",
-    pickRoom:"Tap a green room", pickRoomP:"Your room, price and GST appear here.",
+    pickRoom:"Tap green rooms", pickRoomP:"Book up to 5 rooms together. Price and GST appear here.", roomsW:"Rooms", maxRooms:"You can book up to 5 rooms together. For more rooms, call +91 90031 97704.", remove:"Remove",
     floor_G:"Ground floor", floor_F:"First floor", side_L:"left side", side_R:"right side", side_E:"end of corridor",
     ac:"AC", nonac:"Non-AC", kit:"kit", inclGst:"Includes GST 5%", total:"Total",
     childFree:"Children below 12 stay free · Extra bed ₹500 / night",
-    hold:"Lock room {r} & continue →", holdNote:"The room is locked for you for {m} minutes while you pay.",
+    hold:"Lock {r} & continue →", holdNote:"The room is locked for you for {m} minutes while you pay.",
     loading:"Loading rooms…", liveErr:"Could not load live rooms. Check your internet and try again.",
-    taken:"Sorry, room {r} was just taken by another guest. Please pick another room.",
+    taken:"Sorry, {r} was just taken by another guest. Please pick again.",
     badDates:"Check-out must be after check-in.",
-    lockOn:"Room {r} is locked for you · {t} left. Other guests see it as \"On hold\".",
-    lockPay:"Room {r} is locked for you · {t} left. If time runs out, the room is released for others.",
+    lockOn:"{r} locked for you · {t} left. Other guests see it as \"On hold\".",
+    lockPay:"{r} locked for you · {t} left. If time runs out, the room is released for others.",
     lockOver:"Lock time is over. If you have already paid, enter the UTR now: we confirm it if the room is still free.",
-    lockOver2:"Lock time is over and room {r} was released. Please choose your room again.",
+    lockOver2:"Lock time is over and {r} was released. Please choose again.",
     h2:"Your details", p2:"Your GST invoice and receipt are made in this name.",
     fName:"Full name (as on ID proof)", fPhone:"Mobile (WhatsApp)", fEmail:"Email ID", fArrive:"Arrival time", fId:"ID proof you will bring",
     fGst:"Your GSTIN (optional, for company bills)", fRules:"I agree to the house rules: valid photo ID for every adult, no smoking, no pets.",
@@ -377,7 +377,7 @@ const W = {
     utrH:"After paying, enter the 12-digit UTR / transaction number", utrP:"Find it in your UPI app under this payment (UPI Ref No / UTR). The cottage checks it with the bank.",
     confirm:"I have paid · Confirm", errUtr:"Enter the 12-digit UTR number from your UPI app.", confirming:"Confirming…",
     safe:"You pay straight to the cottage's UPI. We never see your UPI PIN.", editDetails:"← Edit details",
-    doneH:"Room {r} is booked for you!", doneLine:"Booking <b>{c}</b> · {d} · {a} paid by UPI",
+    doneH:"Booked for you: {r}!", doneLine:"Booking <b>{c}</b> · {d} · {a} paid by UPI",
     doneNote:"Your invoice has been downloaded. Show the receipt and a photo ID at the reception.",
     sendWa:"Send to my WhatsApp", dlInv:"Download invoice (PDF)", dlRcp:"Download receipt (PDF)", tellCottage:"Send booking to the cottage",
     waHow:"\"Send to my WhatsApp\" opens WhatsApp with the invoice and receipt attached. Choose a chat (your own number, family or office) and tap Send.",
@@ -395,18 +395,18 @@ const W = {
     lgFree:"காலி", lgSel:"உங்கள் தேர்வு", lgHold:"பிடிப்பில் (பணம் செலுத்துகிறார்)", lgBooked:"முன்பதிவானது",
     left:"இடது", right:"வலது", corridor:"நடைபாதை", stairs:"படிக்கட்டு", reception:"வரவேற்பு", stairsUp:"வரவேற்பிலிருந்து படிக்கட்டு", entrance:"நுழைவு ▶", hk:"வீட்டுப் பராமரிப்பு", shop:"போட்டோ கடை", swipe:"எல்லா அறைகளையும் பார்க்க பக்கவாட்டில் தள்ளுங்கள் →", upStairs:"வரவேற்பிலிருந்து மாடிக்கு", endCorr:"நடைபாதை முடிவில்",
     free:"காலி", of:"/", from:"முதல்", selected:"தேர்வு", booked:"முன்பதிவானது", onhold:"பிடிப்பில்",
-    pickRoom:"பச்சை அறையைத் தொடுங்கள்", pickRoomP:"உங்கள் அறை, கட்டணம், GST இங்கே வரும்.",
+    pickRoom:"பச்சை அறையைத் தொடுங்கள்", pickRoomP:"ஒரே முன்பதிவில் 5 அறைகள் வரை. கட்டணம், GST இங்கே வரும்.", roomsW:"அறைகள்", maxRooms:"ஒரே முன்பதிவில் 5 அறைகள் வரை. அதிக அறைகளுக்கு +91 90031 97704-ஐ அழைக்கவும்.", remove:"நீக்கு",
     floor_G:"தரைத் தளம்", floor_F:"முதல் தளம்", side_L:"இடது பக்கம்", side_R:"வலது பக்கம்", side_E:"நடைபாதை முடிவில்",
     ac:"AC", nonac:"Non-AC", kit:"கிட்", inclGst:"GST 5% உட்பட", total:"மொத்தம்",
     childFree:"12 வயதுக்குட்பட்ட குழந்தைகள் இலவசம் · கூடுதல் கட்டில் ₹500 / இரவு",
-    hold:"அறை {r}-ஐ பூட்டி தொடரவும் →", holdNote:"பணம் செலுத்தும் வரை {m} நிமிடம் அறை உங்களுக்காகப் பூட்டப்படும்.",
+    hold:"{r} பூட்டி தொடரவும் →", holdNote:"பணம் செலுத்தும் வரை {m} நிமிடம் அறை உங்களுக்காகப் பூட்டப்படும்.",
     loading:"அறைகள் ஏற்றப்படுகின்றன…", liveErr:"அறை விவரம் ஏற்ற முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
-    taken:"மன்னிக்கவும், அறை {r} இப்போதுதான் வேறொருவரால் எடுக்கப்பட்டது. வேறு அறையைத் தேர்ந்தெடுங்கள்.",
+    taken:"மன்னிக்கவும், {r} இப்போதுதான் வேறொருவரால் எடுக்கப்பட்டது. வேறு அறையைத் தேர்ந்தெடுங்கள்.",
     badDates:"புறப்படும் தேதி வருகை தேதிக்குப் பிறகு இருக்க வேண்டும்.",
-    lockOn:"அறை {r} உங்களுக்காகப் பூட்டப்பட்டுள்ளது · {t} மீதம்.",
-    lockPay:"அறை {r} உங்களுக்காகப் பூட்டப்பட்டுள்ளது · {t} மீதம். நேரம் முடிந்தால் அறை விடுவிக்கப்படும்.",
+    lockOn:"{r} உங்களுக்காகப் பூட்டப்பட்டுள்ளது · {t} மீதம்.",
+    lockPay:"{r} உங்களுக்காகப் பூட்டப்பட்டுள்ளது · {t} மீதம். நேரம் முடிந்தால் அறை விடுவிக்கப்படும்.",
     lockOver:"பூட்டு நேரம் முடிந்தது. ஏற்கனவே பணம் செலுத்தியிருந்தால் UTR எண்ணை இப்போது உள்ளிடுங்கள்.",
-    lockOver2:"பூட்டு நேரம் முடிந்து அறை {r} விடுவிக்கப்பட்டது. மீண்டும் அறையைத் தேர்ந்தெடுங்கள்.",
+    lockOver2:"பூட்டு நேரம் முடிந்து {r} விடுவிக்கப்பட்டது. மீண்டும் அறையைத் தேர்ந்தெடுங்கள்.",
     h2:"உங்கள் விவரங்கள்", p2:"GST பில்லும் ரசீதும் இந்தப் பெயரில் தயாரிக்கப்படும்.",
     fName:"முழுப் பெயர் (அடையாள அட்டையில் உள்ளபடி)", fPhone:"மொபைல் (WhatsApp)", fEmail:"மின்னஞ்சல்", fArrive:"வருகை நேரம்", fId:"கொண்டு வரும் அடையாள அட்டை",
     fGst:"உங்கள் GSTIN (விருப்பம், நிறுவன பில்லுக்கு)", fRules:"விதிகளை ஏற்கிறேன்: ஒவ்வொரு பெரியவருக்கும் புகைப்பட அடையாள அட்டை, புகைபிடிக்கக் கூடாது, செல்லப் பிராணிகள் கூடாது.",
@@ -421,7 +421,7 @@ const W = {
     utrH:"பணம் செலுத்திய பின் 12 இலக்க UTR / பரிவர்த்தனை எண்ணை உள்ளிடுங்கள்", utrP:"உங்கள் UPI செயலியில் இந்தப் பணம் செலுத்தலின் கீழ் (UPI Ref No / UTR) இருக்கும்.",
     confirm:"பணம் செலுத்தினேன் · உறுதி செய்", errUtr:"UPI செயலியில் உள்ள 12 இலக்க UTR எண்ணை உள்ளிடுங்கள்.", confirming:"உறுதி செய்கிறது…",
     safe:"நீங்கள் நேரடியாகக் குடிலின் UPI-க்குச் செலுத்துகிறீர்கள். உங்கள் UPI PIN எங்களுக்குத் தெரியாது.", editDetails:"← விவரங்களைத் திருத்த",
-    doneH:"அறை {r} உங்களுக்கு முன்பதிவாகிவிட்டது!", doneLine:"முன்பதிவு <b>{c}</b> · {d} · UPI-ல் {a} செலுத்தப்பட்டது",
+    doneH:"{r} உங்களுக்கு முன்பதிவாகிவிட்டது!", doneLine:"முன்பதிவு <b>{c}</b> · {d} · UPI-ல் {a} செலுத்தப்பட்டது",
     doneNote:"உங்கள் பில் பதிவிறக்கப்பட்டது. வரவேற்பில் ரசீதையும் புகைப்பட அடையாள அட்டையையும் காட்டுங்கள்.",
     sendWa:"என் WhatsApp-க்கு அனுப்ப", dlInv:"பில் பதிவிறக்கம் (PDF)", dlRcp:"ரசீது பதிவிறக்கம் (PDF)", tellCottage:"குடிலுக்கு முன்பதிவை அனுப்ப",
     waHow:"\"என் WhatsApp-க்கு அனுப்ப\" அழுத்தினால் பில்லும் ரசீதும் இணைக்கப்பட்டு WhatsApp திறக்கும். ஒரு chat-ஐத் தேர்ந்தெடுத்து Send அழுத்துங்கள்.",
@@ -451,19 +451,29 @@ const today = iso(new Date());
 const qs = new URLSearchParams(location.search);
 const st = {
   step: 1, din: qs.get("in") >= today ? qs.get("in") : today, dout: null,
-  wantType: qs.get("type") || "", room: null, ac: qs.get("ac") !== "0", status: {}, loading: false,
-  hold: null, adults: 2, children: 0, beds: 0, booking: null, files: null
+  wantType: qs.get("type") || "", ac: qs.get("ac") !== "0", status: {}, loading: false,
+  rooms: [],            // up to 5: { room, ac, beds, adults, children }
+  hold: null, booking: null, files: null
 };
+const MAXR = 5;
+const sortR = a => a.slice().sort((x, y) => x.room[0] === y.room[0] ? parseInt(x.room.slice(1)) - parseInt(y.room.slice(1)) : x.room[0] === "G" ? -1 : 1);
+const picked = no => st.rooms.some(r => r.room === no);
+const rText = list => { const l = (list || st.rooms).map(r => r.room || r); return (l.length > 1 ? t("roomsW") : t("room")) + " " + l.join(", "); };
+function addRoom(no){ const ty = S.types[S.typeOf(no)]; st.rooms.push({ room: no, ac: st.ac, beds: 0, adults: ty.adults, children: 0 }); st.rooms = sortR(st.rooms); }
 st.dout = qs.get("out") > st.din ? qs.get("out") : addDays(st.din, 1);
 
-function price(){
-  if (!st.room) return null;
-  const ty = S.types[S.typeOf(st.room)], n = Math.max(1, nightsOf(st.din, st.dout));
-  const rate = st.ac ? ty.ac : ty.nonac, bed = st.beds * S.extraBed;
-  const total = (rate + bed) * n;
-  const tax = r2(total * S.gstRate / (100 + S.gstRate)), cgst = r2(tax / 2), sgst = r2(tax - cgst);
-  const roomTaxable = r2(rate * n * 100 / (100 + S.gstRate)), bedTaxable = r2(total - tax - roomTaxable);
-  return { n, rate, bed, total, tax, cgst, sgst, taxable: r2(total - tax), roomTaxable, bedTaxable, ty };
+function price(list){
+  list = list || st.rooms; if (!list.length) return null;
+  const n = Math.max(1, nightsOf(st.din, st.dout)), k = 100 / (100 + S.gstRate);
+  const lines = list.map(r => { const ty = S.types[S.typeOf(r.room)], rate = r.ac ? ty.ac : ty.nonac, bed = r.beds * S.extraBed;
+    return { room: r.room, ac: r.ac, beds: r.beds, adults: r.adults, children: r.children, ty, rate, bed, total: (rate + bed) * n, roomTaxable: r2(rate * n * k), bedTaxable: r2(bed * n * k) }; });
+  const total = lines.reduce((a, l) => a + l.total, 0);
+  const tax = r2(total * S.gstRate / (100 + S.gstRate)), cgst = r2(tax / 2), sgst = r2(tax - cgst), taxable = r2(total - tax);
+  // make the taxable lines add up exactly to the taxable total
+  const parts = []; lines.forEach(l => { parts.push([l, "roomTaxable"]); if (l.beds) parts.push([l, "bedTaxable"]); });
+  const diff = r2(taxable - parts.reduce((a, [l, f]) => a + l[f], 0)); if (diff && parts.length) { const [l, f] = parts[parts.length - 1]; l[f] = r2(l[f] + diff); }
+  return { n, lines, total, tax, cgst, sgst, taxable,
+    adults: lines.reduce((a, l) => a + l.adults, 0), children: lines.reduce((a, l) => a + l.children, 0) };
 }
 function roomInfo(no){
   for (const f of S.floors){
@@ -486,31 +496,32 @@ const DB = {
     const m = {}; activeDemo().forEach(b => { if (overlap(din, dout, b.check_in, b.check_out)) m[b.room] = b.status === "paid" ? "booked" : "hold"; });
     return Promise.resolve(m);
   },
-  hold(room, din, dout){
-    if (S.live()) return S.rpc("hold_room", { p_room: room, p_in: din, p_out: dout });
-    const busy = activeDemo().some(b => b.room === room && overlap(din, dout, b.check_in, b.check_out));
-    if (busy) return Promise.reject(Object.assign(new Error("ROOM_TAKEN"), { code: "ROOM_TAKEN" }));
-    const all = demoAll(), n = all.length + 1;
-    const h = { token: uid(), code: "SAC-D" + String(n).padStart(4, "0"), room, check_in: din, check_out: dout, status: "hold", hold_until: new Date(Date.now() + S.holdMinutes * 6e4).toISOString() };
-    all.push(h); demoSave(all);
-    return Promise.resolve({ token: h.token, code: h.code, hold_until: h.hold_until });
+  hold(rooms, din, dout){
+    if (S.live()) return S.rpc("hold_rooms", { p_rooms: rooms, p_in: din, p_out: dout });
+    if (activeDemo().some(b => rooms.includes(b.room) && overlap(din, dout, b.check_in, b.check_out))) return Promise.reject(Object.assign(new Error("ROOM_TAKEN"), { code: "ROOM_TAKEN" }));
+    const all = demoAll(), until = new Date(Date.now() + S.holdMinutes * 6e4).toISOString(), holds = [];
+    let grp = null;
+    rooms.forEach(room => { const h = { token: uid(), code: "SAC-D" + String(all.length + 1).padStart(4, "0"), room, check_in: din, check_out: dout, status: "hold", hold_until: until };
+      grp = grp || h.code; h.grp = grp; all.push(h); holds.push({ room, token: h.token, code: h.code }); });
+    demoSave(all);
+    return Promise.resolve({ grp, hold_until: until, holds });
   },
-  release(token){
-    if (!token) return Promise.resolve();
-    if (S.live()) return S.rpc("release_hold", { p_token: token }).catch(() => {});
-    demoSave(demoAll().filter(b => !(b.token === token && b.status === "hold")));
+  release(tokens){
+    tokens = (tokens || []).filter(Boolean); if (!tokens.length) return Promise.resolve();
+    if (S.live()) return S.rpc("release_holds", { p_tokens: tokens }).catch(() => {});
+    demoSave(demoAll().filter(b => !(tokens.includes(b.token) && b.status === "hold")));
     return Promise.resolve();
   },
-  confirm(token, details, utr){
-    if (S.live()) return S.rpc("confirm_payment", { p_token: token, p_details: details, p_utr: utr });
-    const all = demoAll(), b = all.find(x => x.token === token);
-    if (!b) return Promise.reject(new Error("Booking not found"));
-    const clash = all.some(x => x !== b && x.room === b.room && overlap(b.check_in, b.check_out, x.check_in, x.check_out) && (x.status === "paid" || (x.status === "hold" && new Date(x.hold_until) > new Date())));
+  confirm(tokens, details, utr){
+    if (S.live()) return S.rpc("confirm_group", { p_tokens: tokens, p_details: details, p_utr: utr });
+    const all = demoAll(), mine = all.filter(x => tokens.includes(x.token) && x.status === "hold");
+    if (mine.length !== tokens.length) return Promise.reject(new Error("Booking not found"));
+    const clash = mine.some(b => all.some(x => !mine.includes(x) && x.room === b.room && overlap(b.check_in, b.check_out, x.check_in, x.check_out) && (x.status === "paid" || (x.status === "hold" && new Date(x.hold_until) > new Date()))));
     if (clash) return Promise.reject(Object.assign(new Error("ROOM_TAKEN"), { code: "ROOM_TAKEN" }));
-    const seq = all.filter(x => x.status === "paid").length + 1;
-    Object.assign(b, { status: "paid", utr, details, amount: details.amount, invoice_no: "DEMO/" + String(seq).padStart(4, "0"), receipt_no: "DEMO-R/" + String(seq).padStart(4, "0"), paid_at: new Date().toISOString() });
+    const seq = new Set(all.filter(x => x.status === "paid").map(x => x.invoice_no)).size + 1, inv = "DEMO/" + String(seq).padStart(4, "0"), now = new Date().toISOString();
+    mine.forEach(b => Object.assign(b, { status: "paid", utr, details, invoice_no: inv, receipt_no: "DEMO-R/" + String(seq).padStart(4, "0"), paid_at: now }));
     demoSave(all);
-    return Promise.resolve({ code: b.code, invoice_no: b.invoice_no, receipt_no: b.receipt_no, amount: b.amount, paid_at: b.paid_at });
+    return Promise.resolve({ code: mine[0].grp || mine[0].code, invoice_no: inv, receipt_no: "DEMO-R/" + String(seq).padStart(4, "0"), amount: details.amount, paid_at: now });
   }
 };
 
@@ -541,17 +552,18 @@ function loadStatus(){
   st.loading = true; render();
   DB.status(st.din, st.dout).then(m => {
     st.status = m || {}; st.loading = false; st.err = "";
-    if (st.room && st.status[st.room]) st.room = null;
-    if (!st.room && st.wantType){ const pick = S.allRooms().sort((a, b) => a[0] === b[0] ? parseInt(a.slice(1)) - parseInt(b.slice(1)) : a[0] === "G" ? -1 : 1).find(r => S.typeOf(r) === st.wantType && !st.status[r]); if (pick) st.room = pick; st.wantType = ""; }
+    st.rooms = st.rooms.filter(r => !st.status[r.room]);
+    if (!st.rooms.length && st.wantType){ const pick = S.allRooms().sort((a, b) => a[0] === b[0] ? parseInt(a.slice(1)) - parseInt(b.slice(1)) : a[0] === "G" ? -1 : 1).find(r => S.typeOf(r) === st.wantType && !st.status[r]); if (pick) addRoom(pick); st.wantType = ""; }
     render();
   }).catch(() => { st.loading = false; st.err = t("liveErr"); render(); });
 }
 function roomBtn(no){
   const s = st.status[no], ty = S.types[S.typeOf(no)];
-  const cls = s === "booked" ? "booked" : s === "hold" ? "hold" : no === st.room ? "sel" : "";
-  const label = s === "booked" ? t("booked") : s === "hold" ? t("onhold") : no === st.room ? t("selected") : inr(st.ac ? ty.ac : ty.nonac);
+  const sel = picked(no);
+  const cls = s === "booked" ? "booked" : s === "hold" ? "hold" : sel ? "sel" : "";
+  const label = s === "booked" ? t("booked") : s === "hold" ? t("onhold") : sel ? "✓ " + t("selected") : inr(st.ac ? ty.ac : ty.nonac);
   const dis = s ? "disabled" : "";
-  return `<button type="button" class="room ${cls} ${st.loading ? "loading" : ""}" data-room="${no}" ${dis} aria-pressed="${no === st.room}" aria-label="${t("room")} ${no}, ${esc(ty[LANG])}, ${esc(label)}"><b>${no}</b><small>${esc(ty[LANG])}</small><small>${esc(label)}</small></button>`;
+  return `<button type="button" class="room ${cls} ${st.loading ? "loading" : ""}" data-room="${no}" ${dis} aria-pressed="${sel}" aria-label="${t("room")} ${no}, ${esc(ty[LANG])}, ${esc(label)}"><b>${no}</b><small>${esc(ty[LANG])}</small><small>${esc(label)}</small></button>`;
 }
 function renderFloors(){
   const cell = c => S.isRoom(c) ? roomBtn(c)
@@ -576,23 +588,28 @@ function renderFloors(){
 function firstLast(all){ const s = [...all].sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1))); return "(" + s[0] + " – " + s[s.length - 1] + ")"; }
 function summaryCard(withSeg){
   const p = price(); if (!p) return `<div class="card empty"><b>${t("pickRoom")}</b>${t("pickRoomP")}</div>`;
-  const ri = roomInfo(st.room), ty = p.ty;
-  const nights = p.n + " " + (p.n > 1 ? t("nights") : t("night"));
-  return `<div class="card sum">
-    <img src="${ty.photo}" alt="">
-    <div class="sum-b">
-      <div class="row" style="align-items:baseline"><h3>${t("room")} ${st.room}</h3><span>${t("floor_" + ri.floor)}</span></div>
+  const one = p.lines.length === 1, nights = p.n + " " + (p.n > 1 ? t("nights") : t("night"));
+  const roomBox = l => { const ri = roomInfo(l.room), ty = l.ty;
+    return `<div style="${one ? "" : "border:1px solid #E6E9EE;border-radius:12px;padding:10px 12px;"}display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:baseline"><h3 style="${one ? "" : "font-size:17px"}">${t("room")} ${l.room}</h3><span>${withSeg && !one ? `<button type="button" class="btn btn-out" data-rm="${l.room}" style="padding:4px 10px;font-size:12.5px">✕ ${t("remove")}</button>` : t("floor_" + ri.floor)}</span></div>
       <span style="color:#33414F;font-size:14px">${ty[LANG]} · ${esc(ty.beds[LANG])} · ${ty.kit}-${t("kit")}</span>
-      ${withSeg ? `<div class="seg" role="group" aria-label="AC / Non-AC"><button type="button" data-ac="1" aria-pressed="${st.ac}">${t("ac")} · ${inr(ty.ac)}</button><button type="button" data-ac="0" aria-pressed="${!st.ac}">${t("nonac")} · ${inr(ty.nonac)}</button></div>` : `<span style="font-weight:700">${st.ac ? t("ac") : t("nonac")}</span>`}
+      ${withSeg ? `<div class="seg" role="group" aria-label="AC / Non-AC ${l.room}"><button type="button" data-ac="${l.room}|1" aria-pressed="${l.ac}">${t("ac")} · ${inr(ty.ac)}</button><button type="button" data-ac="${l.room}|0" aria-pressed="${!l.ac}">${t("nonac")} · ${inr(ty.nonac)}</button></div>` : `<span style="font-weight:700">${l.ac ? t("ac") : t("nonac")}${st.step > 1 ? ` · ${l.adults} + ${l.children}` : ""}</span>`}
+      <div class="row"><span>${nights}</span><b>${inr(l.rate * p.n)}</b></div>
+      ${l.beds ? `<div class="row"><span>${t("extraBed")} × ${l.beds}</span><b>${inr(l.bed * p.n)}</b></div>` : ""}
+    </div>`; };
+  return `<div class="card sum">
+    ${one ? `<img src="${p.lines[0].ty.photo}" alt="">` : ""}
+    <div class="sum-b">
+      ${one ? "" : `<div class="row" style="align-items:baseline"><h3>${rText()}</h3><span>${st.rooms.length} / ${MAXR}</span></div>`}
+      <span style="color:#33414F;font-size:14px">${fmtD(st.din, { day: "numeric", month: "short" })} → ${fmtD(st.dout, { day: "numeric", month: "short" })} · ${nights}</span>
+      ${p.lines.map(roomBox).join("")}
       <div class="hr"></div>
-      <div class="row"><span>${fmtD(st.din, { day: "numeric", month: "short" })} → ${fmtD(st.dout, { day: "numeric", month: "short" })} · ${nights}</span><b>${inr(p.rate * p.n)}</b></div>
-      ${st.beds ? `<div class="row"><span>${t("extraBed")} × ${st.beds}</span><b>${inr(p.bed * p.n)}</b></div>` : ""}
-      ${st.step > 1 ? `<div class="row"><span>${t("guests")}</span><b>${st.adults} + ${st.children}</b></div>` : ""}
+      ${st.step > 1 ? `<div class="row"><span>${t("guests")}</span><b>${p.adults} + ${p.children}</b></div>` : ""}
       <div class="row"><span>${t("taxable")}</span><span>${inr2(p.taxable)}</span></div>
       <div class="row"><span>${t("cgst")} + ${t("sgst")}</span><span>${inr2(p.tax)}</span></div>
       <div class="row tot"><span>${t("total")}</span><b>${inr(p.total)}</b></div>
       <span class="small">${t("childFree")}</span>
-      ${st.step === 1 ? `<button class="btn btn-teal btn-big" type="button" id="b-hold" ${st.busy ? "disabled" : ""}>${st.busy ? '<span class="spin"></span>' : t("hold", { r: st.room })}</button><span class="small" style="text-align:center">${t("holdNote", { m: S.holdMinutes })}</span>` : ""}
+      ${st.step === 1 ? `<button class="btn btn-teal btn-big" type="button" id="b-hold" ${st.busy ? "disabled" : ""}>${st.busy ? '<span class="spin"></span>' : t("hold", { r: rText() })}</button><span class="small" style="text-align:center">${t("holdNote", { m: S.holdMinutes })}</span>` : ""}
       ${st.step === 3 ? `<button class="btn btn-out" type="button" id="b-edit">${t("editDetails")}</button>` : ""}
     </div>
   </div>
@@ -606,21 +623,26 @@ function renderNights(){
 
 /* ---------- STEP 2 ---------- */
 function renderSteppers(){
-  const ty = S.types[S.typeOf(st.room || "G2")];
-  st.adults = Math.min(st.adults, ty.adults + st.beds); if (st.adults < 1) st.adults = 1;
-  const rows = [
-    ["adults", t("adults"), t("adultsH", { n: ty.adults + st.beds }), st.adults, 1, ty.adults + st.beds],
-    ["children", t("children"), t("childrenH"), st.children, 0, 3],
-    ["beds", t("beds"), t("bedsH"), st.beds, 0, S.maxExtraBeds]
-  ];
-  $("steppers").innerHTML = rows.map(([k, lb, h, v, lo, hi]) => `<div class="stp"><b>${lb}</b><small>${h}</small><div><button type="button" data-k="${k}" data-d="-1" ${v <= lo ? "disabled" : ""} aria-label="${lb} −">−</button><output>${v}</output><button type="button" data-k="${k}" data-d="1" ${v >= hi ? "disabled" : ""} aria-label="${lb} +">+</button></div></div>`).join("");
+  const many = st.rooms.length > 1;
+  $("steppers").innerHTML = st.rooms.map(r => {
+    const ty = S.types[S.typeOf(r.room)];
+    r.adults = Math.max(1, Math.min(r.adults, ty.adults + r.beds));
+    const rows = [
+      ["adults", t("adults"), t("adultsH", { n: ty.adults + r.beds }), r.adults, 1, ty.adults + r.beds],
+      ["children", t("children"), t("childrenH"), r.children, 0, 3],
+      ["beds", t("beds"), t("bedsH"), r.beds, 0, S.maxExtraBeds]
+    ];
+    return (many ? `<b style="grid-column:1/-1;font-size:15px;margin-top:4px">${t("room")} ${r.room} · ${esc(ty[LANG])}</b>` : "") +
+      rows.map(([k, lb, h, v, lo, hi]) => `<div class="stp"><b>${lb}</b><small>${h}</small><div><button type="button" data-k="${k}" data-r="${r.room}" data-d="-1" ${v <= lo ? "disabled" : ""} aria-label="${lb} − ${r.room}">−</button><output>${v}</output><button type="button" data-k="${k}" data-r="${r.room}" data-d="1" ${v >= hi ? "disabled" : ""} aria-label="${lb} + ${r.room}">+</button></div></div>`).join("");
+  }).join("");
 }
 $("steppers").addEventListener("click", e => {
   const b = e.target.closest("button[data-k]"); if (!b) return;
-  const k = b.dataset.k, ty = S.types[S.typeOf(st.room)];
-  const lim = { adults: [1, ty.adults + st.beds], children: [0, 3], beds: [0, S.maxExtraBeds] }[k];
-  st[k] = Math.max(lim[0], Math.min(lim[1], st[k] + Number(b.dataset.d)));
-  if (k === "beds") st.adults = Math.min(st.adults, ty.adults + st.beds);
+  const r = st.rooms.find(x => x.room === b.dataset.r); if (!r) return;
+  const k = b.dataset.k, ty = S.types[S.typeOf(r.room)];
+  const lim = { adults: [1, ty.adults + r.beds], children: [0, 3], beds: [0, S.maxExtraBeds] }[k];
+  r[k] = Math.max(lim[0], Math.min(lim[1], r[k] + Number(b.dataset.d)));
+  if (k === "beds") r.adults = Math.min(r.adults, ty.adults + r.beds);
   render();
 });
 
@@ -633,21 +655,22 @@ function tick(){
   if (ms > 0){
     const m = Math.floor(ms / 6e4), s = Math.floor(ms / 1e3) % 60, tt = `<strong>${m}:${String(s).padStart(2, "0")}</strong>`;
     $("lock2").className = $("lock3").className = "lock";
-    $("lock2").innerHTML = lockSvg + "<span>" + t("lockOn", { r: st.room, t: tt }) + "</span>";
-    $("lock3").innerHTML = lockSvg + "<span>" + t("lockPay", { r: st.room, t: tt }) + "</span>";
+    $("lock2").innerHTML = lockSvg + "<span>" + t("lockOn", { r: rText(), t: tt }) + "</span>";
+    $("lock3").innerHTML = lockSvg + "<span>" + t("lockPay", { r: rText(), t: tt }) + "</span>";
   } else if (st.step === 2){
-    clearInterval(timer); DB.release(st.hold.token); st.hold = null;
-    toast(t("lockOver2", { r: st.room })); st.room = null; setStep(1); loadStatus();
+    clearInterval(timer); DB.release(tokens()); st.hold = null;
+    toast(t("lockOver2", { r: rText() })); st.rooms = []; setStep(1); loadStatus();
   } else {
     $("lock3").className = "lock over"; $("lock3").innerHTML = lockSvg + "<span>" + t("lockOver") + "</span>";
   }
 }
+const tokens = () => st.hold ? (st.hold.holds || []).map(h => h.token) : [];
 function startTimer(){ clearInterval(timer); tick(); timer = setInterval(tick, 1000); }
 
 /* ---------- STEP 3 ---------- */
 function upiLink(){
   const p = price();
-  return "upi://pay?pa=" + S.upiId + "&pn=" + encodeURIComponent(S.upiName) + "&am=" + p.total.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent(st.hold.code + " Room " + st.room);
+  return "upi://pay?pa=" + S.upiId + "&pn=" + encodeURIComponent(S.upiName) + "&am=" + p.total.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent((st.hold.grp || "") + " " + rText().replace(/, /g, " "));
 }
 function drawQR(){
   const m = window.makeQR(upiLink()), n = m.length, c = $("qr"), q = 4, size = n + q * 2, px = Math.floor(330 / size);
@@ -674,7 +697,7 @@ function render(){
     $("b-upi").textContent = t("payBtn", { a: inr(p.total) });
     $("b-upi").href = upiLink();
     $("upi-id").textContent = S.upiId;
-    $("pay-amt").innerHTML = t("amtNote", { a: inr(p.total), c: esc(st.hold.code) });
+    $("pay-amt").innerHTML = t("amtNote", { a: inr(p.total), c: esc(st.hold.grp) });
     $("b-confirm").innerHTML = st.busy ? `<span class="spin"></span> ${t("confirming")}` : t("confirm");
     $("b-confirm").disabled = !!st.busy;
     $("side3").innerHTML = summaryCard(false);
@@ -682,7 +705,7 @@ function render(){
   }
   if (st.step === 4 && st.booking){
     const b = st.booking;
-    $("h4").textContent = t("doneH", { r: b.room });
+    $("h4").textContent = t("doneH", { r: rText(b.rooms) });
     $("done-line").innerHTML = t("doneLine", { c: esc(b.code), d: fmtD(b.din, { day: "numeric", month: "short" }) + " → " + fmtD(b.dout, { day: "numeric", month: "short", year: "numeric" }), a: inr(b.total) });
     $("done-note").textContent = t("doneNote");
   }
@@ -696,30 +719,37 @@ $("d-out").addEventListener("change", e => { st.dout = e.target.value; loadStatu
 
 document.addEventListener("click", e => {
   const rb = e.target.closest(".room[data-room]");
-  if (rb && !rb.disabled && st.step === 1){ st.room = rb.dataset.room; st.err = ""; render(); if (innerWidth < 960) $("side1").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (rb && !rb.disabled && st.step === 1){
+    const no = rb.dataset.room; st.err = "";
+    if (picked(no)) st.rooms = st.rooms.filter(r => r.room !== no);
+    else if (st.rooms.length >= MAXR) { toast(t("maxRooms")); return; }
+    else addRoom(no);
+    render(); if (innerWidth < 960 && st.rooms.length === 1) $("side1").scrollIntoView({ behavior: "smooth", block: "start" }); return;
+  }
   const sb = e.target.closest(".seg button[data-ac]");
-  if (sb){ st.ac = sb.dataset.ac === "1"; render(); return; }
+  if (sb){ const [no, v] = sb.dataset.ac.split("|"), r = st.rooms.find(x => x.room === no); if (r) r.ac = v === "1"; render(); return; }
+  const rm = e.target.closest("[data-rm]");
+  if (rm && st.step === 1){ st.rooms = st.rooms.filter(r => r.room !== rm.dataset.rm); render(); return; }
   if (e.target.closest("#b-hold")) return doHold();
   if (e.target.closest("#b-edit")) return setStep(2);
 });
 
 function doHold(){
-  if (!st.room || st.busy) return;
+  if (!st.rooms.length || st.busy) return;
   if (!(st.dout > st.din)) { toast(t("badDates")); return; }
   st.busy = true; render();
-  DB.hold(st.room, st.din, st.dout).then(h => {
+  DB.hold(st.rooms.map(r => r.room), st.din, st.dout).then(h => {
     st.busy = false; st.hold = h;
-    const ty = S.types[S.typeOf(st.room)]; st.adults = ty.adults; st.children = 0; st.beds = 0;
     setStep(2); startTimer();
     setTimeout(() => $("g-name").focus({ preventScroll: true }), 400);
   }).catch(err => {
     st.busy = false;
-    if (String(err.code || err.message).includes("ROOM_TAKEN")) { st.err = t("taken", { r: st.room }); st.room = null; loadStatus(); }
+    if (String(err.code || err.message).includes("ROOM_TAKEN")) { st.err = t("taken", { r: rText() }); loadStatus(); }
     else { st.err = t("liveErr"); render(); }
   });
 }
 
-$("b-change").addEventListener("click", () => { clearInterval(timer); if (st.hold) DB.release(st.hold.token); st.hold = null; setStep(1); loadStatus(); });
+$("b-change").addEventListener("click", () => { clearInterval(timer); DB.release(tokens()); st.hold = null; setStep(1); loadStatus(); });
 
 function validDetails(){
   const name = $("g-name").value.trim(), ph = $("g-phone").value.replace(/\D/g, ""), em = $("g-email").value.trim(), gst = $("g-gst").value.trim().toUpperCase();
@@ -746,13 +776,15 @@ $("b-confirm").addEventListener("click", () => {
   $("e-utr").hidden = ok; $("e-utr").textContent = t("errUtr");
   if (!ok) { $("g-utr").focus(); return; }
   const p = price();
-  const details = Object.assign({}, st.guest, { ac: st.ac, adults: st.adults, children: st.children, extra_beds: st.beds, amount: p.total, lang: LANG });
+  const details = Object.assign({}, st.guest, { amount: p.total, lang: LANG,
+    rooms: st.rooms.map(r => ({ room: r.room, ac: r.ac, extra_beds: r.beds, adults: r.adults, children: r.children })),
+    ac: st.rooms[0].ac, adults: p.adults, children: p.children, extra_beds: st.rooms[0].beds });
   st.busy = true; render();
-  DB.confirm(st.hold.token, details, utr).then(res => {
+  DB.confirm(tokens(), details, utr).then(res => {
     st.busy = false; clearInterval(timer);
     st.booking = {
-      code: res.code || st.hold.code, invoice_no: res.invoice_no, receipt_no: res.receipt_no || res.invoice_no, paid_at: res.paid_at || new Date().toISOString(),
-      total: Number(res.amount || p.total), room: st.room, din: st.din, dout: st.dout, ac: st.ac, adults: st.adults, children: st.children, beds: st.beds, utr, guest: st.guest, p
+      code: res.code || st.hold.grp, invoice_no: res.invoice_no, receipt_no: res.receipt_no || res.invoice_no, paid_at: res.paid_at || new Date().toISOString(),
+      total: Number(res.amount || p.total), rooms: st.rooms.map(r => Object.assign({}, r)), din: st.din, dout: st.dout, adults: p.adults, children: p.children, utr, guest: st.guest, p
     };
     try { localStorage.setItem("sac-last-booking", JSON.stringify(st.booking)); } catch (e) {}
     setStep(4);
@@ -761,7 +793,7 @@ $("b-confirm").addEventListener("click", () => {
     st.busy = false; render();
     const m = String(err.code || err.message);
     $("e-utr").hidden = false;
-    $("e-utr").textContent = m.includes("ROOM_TAKEN") ? t("taken", { r: st.room }) : t("confirmErr", { e: err.message });
+    $("e-utr").textContent = m.includes("ROOM_TAKEN") ? t("taken", { r: rText() }) : t("confirmErr", { e: err.message });
   });
 });
 
@@ -797,7 +829,7 @@ function header(g, title, no, dateStr){
   g.fillStyle = "#E6E9EE"; g.fillRect(M, 280, 1080, 2);
 }
 function drawInvoice(b){
-  const [c, g] = makeCanvas(), M = 80, p = b.p, ty = S.types[S.typeOf(b.room)];
+  const [c, g] = makeCanvas(), M = 80, p = b.p, many = p.lines.length > 1, ty = p.lines[0].ty;
   const paid = new Date(b.paid_at), pd = paid.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
   header(g, "TAX INVOICE", "Invoice No: " + b.invoice_no, "Date: " + pd);
   g.fillStyle = "#F5F7F9"; g.fillRect(M, 310, 1080, 210);
@@ -807,7 +839,7 @@ function drawInvoice(b){
   txt(g, b.guest.email, M + 24, 450, { s: 20 });
   txt(g, (b.guest.gstin ? "GSTIN: " + b.guest.gstin + "  ·  " : "") + "Place of supply: " + B.stateName + " (" + B.stateCode + ")", M + 24, 484, { s: 19, c: "#33414F" });
   txt(g, "STAY", M + 560, 350, { w: 700, s: 18, c: "#5B6878" });
-  txt(g, "Room " + b.room + " · " + ty.en + " · " + (b.ac ? "AC" : "Non-AC"), M + 560, 386, { w: 800, s: 24 });
+  txt(g, many ? p.lines.length + " rooms: " + p.lines.map(l => l.room).join(", ") : "Room " + p.lines[0].room + " · " + ty.en + " · " + (p.lines[0].ac ? "AC" : "Non-AC"), M + 560, 386, { w: 800, s: 24 });
   txt(g, fmtDen(b.din) + "  →  " + fmtDen(b.dout) + "  (" + p.n + (p.n > 1 ? " nights)" : " night)"), M + 560, 420, { s: 20 });
   txt(g, b.adults + (b.adults > 1 ? " adults" : " adult") + (b.children ? " · " + b.children + (b.children > 1 ? " children" : " child") + " (below 12, free)" : ""), M + 560, 450, { s: 20 });
   txt(g, "Booking: " + b.code, M + 560, 484, { s: 19, c: "#33414F" });
@@ -818,8 +850,10 @@ function drawInvoice(b){
   txt(g, "Description", cols[0], y, { w: 700, s: 20 }); txt(g, "SAC", cols[1], y, { w: 700, s: 20 }); txt(g, "Qty", cols[2], y, { w: 700, s: 20 }); txt(g, "Taxable value", 1160, y, { w: 700, s: 20, a: "right" });
   y += 56;
   const line = (d, q, v) => { txt(g, d, cols[0], y, { s: 21 }); txt(g, S.sac, cols[1], y, { s: 21 }); txt(g, q, cols[2], y, { s: 21 }); txt(g, inr2(v), 1160, y, { s: 21, a: "right" }); g.fillStyle = "#EEF1F4"; g.fillRect(M, y + 18, 1080, 1); y += 52; };
-  line("Room rent, " + ty.en + " " + (b.ac ? "AC" : "Non-AC") + " @ " + inr(p.rate) + "/night incl. GST", p.n + (p.n > 1 ? " nights" : " night"), p.roomTaxable);
-  if (b.beds) line("Extra bed @ " + inr(S.extraBed) + "/night incl. GST", b.beds + " × " + p.n, p.bedTaxable);
+  p.lines.forEach(l => {
+    line("Room " + l.room + ", " + l.ty.en + " " + (l.ac ? "AC" : "Non-AC") + " @ " + inr(l.rate) + "/night incl. GST", p.n + (p.n > 1 ? " nights" : " night"), l.roomTaxable);
+    if (l.beds) line("Extra bed, room " + l.room + " @ " + inr(S.extraBed) + "/night incl. GST", l.beds + " × " + p.n, l.bedTaxable);
+  });
   y += 6;
   const tr = (l, v, o) => { txt(g, l, cols[1], y, o || { s: 21, c: "#33414F" }); txt(g, v, 1160, y, Object.assign({ a: "right" }, o || { s: 21 })); y += 42; };
   tr("Total taxable value", inr2(p.taxable));
@@ -847,7 +881,6 @@ function drawReceipt(b){
   txt(g, inr2(b.total), 620, 455, { w: 800, s: 56, a: "center" });
   txt(g, "PAID", 620, 505, { w: 800, s: 24, c: "#16A34A", a: "center" });
   let y = 610;
-  const ty = S.types[S.typeOf(b.room)];
   const row = (k, v) => { txt(g, k, M, y, { s: 22, c: "#5B6878" }); txt(g, v, 1160, y, { w: 700, s: 22, a: "right" }); g.fillStyle = "#EEF1F4"; g.fillRect(M, y + 20, 1080, 1); y += 62; };
   row("Received from", b.guest.name);
   row("Mobile", "+91 " + b.guest.phone);
@@ -855,7 +888,7 @@ function drawReceipt(b){
   row("Paid to (UPI ID)", S.upiId);
   row("UPI transaction (UTR)", b.utr);
   row("Against invoice", b.invoice_no);
-  row("Booking", b.code + " · Room " + b.room + " · " + ty.en + " " + (b.ac ? "AC" : "Non-AC"));
+  row("Booking", b.code + " · " + (b.p.lines.length > 1 ? "Rooms " + b.p.lines.map(l => l.room).join(", ") : "Room " + b.p.lines[0].room + " · " + b.p.lines[0].ty.en + " " + (b.p.lines[0].ac ? "AC" : "Non-AC")));
   row("Stay", fmtDen(b.din) + " → " + fmtDen(b.dout));
   y += 20;
   wrap(g, "Show this receipt and a photo ID at the reception. Check-in any time, 24 hours. For help, WhatsApp " + B.phone + ".", M, y, 1080, 30, { s: 20, c: "#33414F" });
@@ -911,7 +944,7 @@ function waText(){
   return [
     "Sri Ambalavanar Cottage, Mayiladuthurai",
     "Booking " + b.code + " is CONFIRMED.",
-    "Room " + b.room + " · " + S.types[S.typeOf(b.room)].en + " " + (b.ac ? "AC" : "Non-AC"),
+    b.p.lines.map(l => "Room " + l.room + " · " + l.ty.en + " " + (l.ac ? "AC" : "Non-AC") + (l.beds ? " + extra bed" : "")).join("\n"),
     "Check-in: " + fmtDen(b.din) + " · Check-out: " + fmtDen(b.dout),
     "Guest: " + b.guest.name,
     "Paid: " + inr(b.total) + " by UPI (UTR " + b.utr + ")",
@@ -935,7 +968,7 @@ $("b-wa").addEventListener("click", () => {
 });
 $("b-cottage").addEventListener("click", () => {
   const b = st.booking;
-  const msg = "New website booking (please verify UTR)\n" + waText() + "\nMobile: +91 " + b.guest.phone + "\nEmail: " + b.guest.email + "\nGuests: " + b.adults + " adults, " + b.children + " children, extra bed " + b.beds + "\nArrival: " + b.guest.arrival;
+  const msg = "New website booking (please verify UTR)\n" + waText() + "\nMobile: +91 " + b.guest.phone + "\nEmail: " + b.guest.email + "\nGuests: " + b.adults + " adults, " + b.children + " children\nArrival: " + b.guest.arrival;
   window.open("https://wa.me/" + B.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
 });
 
