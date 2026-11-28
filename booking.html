@@ -351,7 +351,7 @@ const W = {
     lgFree:"Free", lgSel:"Your choice", lgHold:"On hold (someone is paying)", lgBooked:"Booked",
     left:"LEFT", right:"RIGHT", corridor:"CORRIDOR", stairs:"STAIRS", reception:"RECEPTION", stairsUp:"STAIRS FROM RECEPTION", entrance:"ENTRANCE ▶", hk:"Housekeeping", shop:"Photo shop", swipe:"Swipe sideways to see all rooms →", upStairs:"Up the stairs from reception", endCorr:"End of corridor",
     free:"free", of:"of", from:"from", selected:"selected", booked:"Booked", onhold:"On hold",
-    pickRoom:"Tap green rooms", pickRoomP:"Book up to 5 rooms together. Price and GST appear here.", roomsW:"Rooms", maxRooms:"You can book up to 5 rooms together. For more rooms, call +91 90031 97704.", remove:"Remove",
+    pickRoom:"Tap green rooms", pickRoomP:"Book as many rooms as you need. Price and GST appear here.", roomsW:"Rooms", maxRooms:"All free rooms are already selected.", remove:"Remove",
     floor_G:"Ground floor", floor_F:"First floor", side_L:"left side", side_R:"right side", side_E:"end of corridor",
     ac:"AC", nonac:"Non-AC", kit:"kit", inclGst:"Includes GST 5%", total:"Total",
     childFree:"Children below 12 stay free · Extra bed ₹500 / night",
@@ -395,7 +395,7 @@ const W = {
     lgFree:"காலி", lgSel:"உங்கள் தேர்வு", lgHold:"பிடிப்பில் (பணம் செலுத்துகிறார்)", lgBooked:"முன்பதிவானது",
     left:"இடது", right:"வலது", corridor:"நடைபாதை", stairs:"படிக்கட்டு", reception:"வரவேற்பு", stairsUp:"வரவேற்பிலிருந்து படிக்கட்டு", entrance:"நுழைவு ▶", hk:"வீட்டுப் பராமரிப்பு", shop:"போட்டோ கடை", swipe:"எல்லா அறைகளையும் பார்க்க பக்கவாட்டில் தள்ளுங்கள் →", upStairs:"வரவேற்பிலிருந்து மாடிக்கு", endCorr:"நடைபாதை முடிவில்",
     free:"காலி", of:"/", from:"முதல்", selected:"தேர்வு", booked:"முன்பதிவானது", onhold:"பிடிப்பில்",
-    pickRoom:"பச்சை அறையைத் தொடுங்கள்", pickRoomP:"ஒரே முன்பதிவில் 5 அறைகள் வரை. கட்டணம், GST இங்கே வரும்.", roomsW:"அறைகள்", maxRooms:"ஒரே முன்பதிவில் 5 அறைகள் வரை. அதிக அறைகளுக்கு +91 90031 97704-ஐ அழைக்கவும்.", remove:"நீக்கு",
+    pickRoom:"பச்சை அறையைத் தொடுங்கள்", pickRoomP:"தேவையான அளவு அறைகளை முன்பதிவு செய்யலாம். கட்டணம், GST இங்கே வரும்.", roomsW:"அறைகள்", maxRooms:"காலியான அனைத்து அறைகளும் தேர்வு செய்யப்பட்டுள்ளன.", remove:"நீக்கு",
     floor_G:"தரைத் தளம்", floor_F:"முதல் தளம்", side_L:"இடது பக்கம்", side_R:"வலது பக்கம்", side_E:"நடைபாதை முடிவில்",
     ac:"AC", nonac:"Non-AC", kit:"கிட்", inclGst:"GST 5% உட்பட", total:"மொத்தம்",
     childFree:"12 வயதுக்குட்பட்ட குழந்தைகள் இலவசம் · கூடுதல் கட்டில் ₹500 / இரவு",
@@ -455,7 +455,7 @@ const st = {
   rooms: [],            // up to 5: { room, ac, beds, adults, children }
   hold: null, booking: null, files: null
 };
-const MAXR = 5;
+const MAXR = 23;   // book as many rooms as are free
 const sortR = a => a.slice().sort((x, y) => x.room[0] === y.room[0] ? parseInt(x.room.slice(1)) - parseInt(y.room.slice(1)) : x.room[0] === "G" ? -1 : 1);
 const picked = no => st.rooms.some(r => r.room === no);
 const rText = list => { const l = (list || st.rooms).map(r => r.room || r); return (l.length > 1 ? t("roomsW") : t("room")) + " " + l.join(", "); };
