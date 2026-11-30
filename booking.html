@@ -331,7 +331,7 @@ s.was{color:#6B7785;font-weight:500;margin-right:2px}
     </div>
     <div class="docs">
       <div class="card doc"><b data-t="invH"></b><img id="img-inv" alt="Tax invoice"></div>
-      <div class="card doc"><b data-t="rcpH"></b><img id="img-rcp" alt="Payment receipt"></div>
+      <div class="card doc"><b data-t="rcpH"></b><img id="img-rcp" alt="Memo receipt"></div>
     </div>
     <p style="margin-top:18px"><a class="btn btn-out" href="index.html" data-t="backSite"></a></p>
   </section>
@@ -392,7 +392,7 @@ const W = {
     sendWa:"Send to my WhatsApp", dlInv:"Download invoice (PDF)", dlRcp:"Download receipt (PDF)", tellCottage:"Send booking to the cottage",
     waHow:"\"Send to my WhatsApp\" opens WhatsApp with the receipt attached. Choose a chat (your own number, family or office) and tap Send.",
     waDesk:"Invoice and receipt downloaded. WhatsApp is opening: choose a chat, attach the two PDFs and send.",
-    invH:"Tax invoice", rcpH:"Payment receipt", backSite:"← Back to website",
+    invH:"Tax invoice", rcpH:"Memo receipt", backSite:"← Back to website",
     demo:"Demo mode: room lock is kept only on this device. Connect the database before going live.",
     confirmErr:"Could not confirm: {e}. Please WhatsApp the cottage on +91 90031 97704 with your UTR.",
     preparing:"Preparing your invoice…"
@@ -439,7 +439,7 @@ const W = {
     sendWa:"என் WhatsApp-க்கு அனுப்ப", dlInv:"பில் பதிவிறக்கம் (PDF)", dlRcp:"ரசீது பதிவிறக்கம் (PDF)", tellCottage:"குடிலுக்கு முன்பதிவை அனுப்ப",
     waHow:"\"என் WhatsApp-க்கு அனுப்ப\" அழுத்தினால் ரசீது இணைக்கப்பட்டு WhatsApp திறக்கும். ஒரு chat-ஐத் தேர்ந்தெடுத்து Send அழுத்துங்கள்.",
     waDesk:"பில்லும் ரசீதும் பதிவிறக்கப்பட்டன. WhatsApp திறக்கிறது: chat-ஐத் தேர்ந்தெடுத்து இரண்டு PDF-களையும் இணைத்து அனுப்புங்கள்.",
-    invH:"வரி விலைப்பட்டியல் (Tax invoice)", rcpH:"பணம் பெற்ற ரசீது", backSite:"← இணையதளத்திற்கு",
+    invH:"வரி விலைப்பட்டியல் (Tax invoice)", rcpH:"மெமோ ரசீது (Memo receipt)", backSite:"← இணையதளத்திற்கு",
     demo:"டெமோ முறை: அறை பூட்டு இந்தச் சாதனத்தில் மட்டும். நேரலைக்கு முன் தரவுத்தளத்தை இணைக்கவும்.",
     confirmErr:"உறுதி செய்ய முடியவில்லை: {e}. உங்கள் UTR-உடன் +91 90031 97704-க்கு WhatsApp செய்யுங்கள்.",
     preparing:"உங்கள் பில் தயாராகிறது…"
@@ -926,7 +926,7 @@ function drawInvoice(b){
 function drawReceipt(b){
   const [c, g] = makeCanvas(), M = 80;
   const paid = new Date(b.paid_at);
-  header(g, "PAYMENT RECEIPT", "Receipt No: " + b.receipt_no, paid.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }));
+  header(g, "MEMO RECEIPT", "Receipt No: " + b.receipt_no, paid.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }));
   g.strokeStyle = "#16A34A"; g.lineWidth = 3; g.setLineDash([12, 8]); g.strokeRect(M + 240, 330, 600, 200); g.setLineDash([]);
   txt(g, "Amount received", 620, 385, { s: 22, c: "#5B6878", a: "center" });
   txt(g, inr2(b.total), 620, 455, { w: 800, s: 56, a: "center" });
