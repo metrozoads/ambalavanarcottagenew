@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Sri Ambalavanar Cottage","alternateName":"ஸ்ரீ அம்பலவாணர் குடில்","url":"https://metrozoads.github.io/ambalavanarcottagenew/","image":"https://metrozoads.github.io/ambalavanarcottagenew/exterior.jpg","telephone":"+91-9003197704","email":"sriambalavanarcottage@gmail.com","address":{"@type":"PostalAddress","streetAddress":"17, Mayuranathar Sannathi Street","addressLocality":"Mayiladuthurai","postalCode":"609001","addressRegion":"Tamil Nadu","addressCountry":"IN"},"numberOfRooms":23,"priceRange":"₹1050 - ₹3150","sameAs":["https://www.instagram.com/sri_ambalavanar_cottage_myd/","https://www.facebook.com/profile.php?id=61588762802046","https://www.youtube.com/channel/UCzB51cWKslFbL0giDFFjyhw"]}
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Sri Ambalavanar Cottage","alternateName":"ஸ்ரீ அம்பலவாணர் குடில்","url":"https://metrozoads.github.io/ambalavanarcottagenew/","image":"https://metrozoads.github.io/ambalavanarcottagenew/exterior.jpg","telephone":"+91-9003197704","email":"sriambalavanarcottage@gmail.com","address":{"@type":"PostalAddress","streetAddress":"17, Mayuranathar Sannathi Street","addressLocality":"Mayiladuthurai","postalCode":"609001","addressRegion":"Tamil Nadu","addressCountry":"IN"},"numberOfRooms":23,"priceRange":"₹1260 - ₹3780","sameAs":["https://www.instagram.com/sri_ambalavanar_cottage_myd/","https://www.facebook.com/profile.php?id=61588762802046","https://www.youtube.com/channel/UCzB51cWKslFbL0giDFFjyhw"]}
 </script>
 <style>
 :root{
@@ -166,6 +166,10 @@ html[lang="ta"] .rtop h3{font-size:22px}
 .facts span{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:600}
 .chips span{background:var(--teal-l);color:#0F5F59;padding:5px 10px;border-radius:8px}
+.chips span.free{background:#DCFCE7;color:#166534;box-shadow:inset 0 0 0 1px #86EFAC;font-weight:700}
+.price s{color:var(--muted);font-weight:500;font-size:18px;margin-right:6px}
+.price span s{font-size:inherit;margin-right:3px}
+.off{display:inline-block;background:#DCFCE7;color:#166534;font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:6px}
 .kit{background:var(--kit);border:1px solid var(--kit-line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .kit b{font-size:14px}
 .kit div{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--kit-ink)}
@@ -520,24 +524,24 @@ const ROOMS = [
   { id:"double", type:"D", photos:["room-twin.jpg","room-ac.jpg","room-tv.jpg","reception.jpg"],
     en:{ name:"Double Room", sub:"Most booked · 20 rooms · AC or Non-AC", price:R(RT.D.ac), priceNote:"AC, per night incl. GST · Non-AC " + R(RT.D.nonac),
          facts:[["Beds","Double bed"],["Guests","2 adults + children below 12 free"],["Extra bed","₹500 / night"],["Check-in","Any time, 24 hours"]],
-         amen:["AC or Non-AC","Ceiling fans","Television","Free Wi-Fi","Free parking","CCTV-secured"], kitTitle:"Room kit: Double kit" },
+         amen:["AC or Non-AC","Ceiling fans","Television","Free Wi-Fi","Free parking","CCTV-secured","Free kit"], kitTitle:"Room kit: Double kit" },
     ta:{ name:"இரட்டை அறை", sub:"அதிகம் முன்பதிவு · 20 அறைகள் · AC அல்லது Non-AC", price:R(RT.D.ac), priceNote:"AC, ஒரு இரவு GST உட்பட · Non-AC " + R(RT.D.nonac),
          facts:[["கட்டில்","இரட்டைக் கட்டில்"],["விருந்தினர்","2 பெரியவர் + 12 வயதுக்குட்பட்ட குழந்தைகள் இலவசம்"],["கூடுதல் கட்டில்","₹500 / இரவு"],["வருகை","24 மணி நேரமும்"]],
-         amen:["AC அல்லது Non-AC","மின்விசிறி","தொலைக்காட்சி","இலவச Wi-Fi","இலவச பார்க்கிங்","CCTV பாதுகாப்பு"], kitTitle:"அறை கிட்: இரட்டை கிட்" }, kit:KIT2 },
+         amen:["AC அல்லது Non-AC","மின்விசிறி","தொலைக்காட்சி","இலவச Wi-Fi","இலவச பார்க்கிங்","CCTV பாதுகாப்பு","இலவச கிட்"], kitTitle:"அறை கிட்: இரட்டை கிட்" }, kit:KIT2 },
   { id:"triple", type:"T", photos:["room-ac.jpg","room-tv.jpg","room-twin.jpg","entrance-2.jpg"],
     en:{ name:"Triple Room", sub:"For families · 2 rooms (G1, F1)", price:R(RT.T.ac), priceNote:"AC, per night incl. GST · Non-AC " + R(RT.T.nonac),
          facts:[["Beds","3 beds"],["Guests","3 adults + children below 12 free"],["Extra bed","₹500 / night"],["Check-in","Any time, 24 hours"]],
-         amen:["AC or Non-AC","Ceiling fans","Television","Seating area","Free Wi-Fi","Free parking"], kitTitle:"Room kit: Triple kit" },
+         amen:["AC or Non-AC","Ceiling fans","Television","Seating area","Free Wi-Fi","Free parking","Free kit"], kitTitle:"Room kit: Triple kit" },
     ta:{ name:"மூவர் அறை", sub:"குடும்பத்திற்கு · 2 அறைகள் (G1, F1)", price:R(RT.T.ac), priceNote:"AC, ஒரு இரவு GST உட்பட · Non-AC " + R(RT.T.nonac),
          facts:[["கட்டில்","3 கட்டில்கள்"],["விருந்தினர்","3 பெரியவர் + 12 வயதுக்குட்பட்ட குழந்தைகள் இலவசம்"],["கூடுதல் கட்டில்","₹500 / இரவு"],["வருகை","24 மணி நேரமும்"]],
-         amen:["AC அல்லது Non-AC","மின்விசிறி","தொலைக்காட்சி","அமரும் இடம்","இலவச Wi-Fi","இலவச பார்க்கிங்"], kitTitle:"அறை கிட்: மூவர் கிட்" }, kit:KIT3 },
+         amen:["AC அல்லது Non-AC","மின்விசிறி","தொலைக்காட்சி","அமரும் இடம்","இலவச Wi-Fi","இலவச பார்க்கிங்","இலவச கிட்"], kitTitle:"அறை கிட்: மூவர் கிட்" }, kit:KIT3 },
   { id:"single", type:"S", photos:["room-tv.jpg","room-twin.jpg","reception.jpg","entrance.jpg"],
     en:{ name:"Single Room", sub:"Solo travellers · 1 room (F13)", price:R(RT.S.ac), priceNote:"AC, per night incl. GST · Non-AC " + R(RT.S.nonac),
          facts:[["Beds","Single bed"],["Guests","1 adult"],["Extra bed","₹500 / night"],["Check-in","Any time, 24 hours"]],
-         amen:["AC or Non-AC","Ceiling fan","Television","Free Wi-Fi","Free parking","CCTV-secured"], kitTitle:"Room kit: Single kit" },
+         amen:["AC or Non-AC","Ceiling fan","Television","Free Wi-Fi","Free parking","CCTV-secured","Free kit"], kitTitle:"Room kit: Single kit" },
     ta:{ name:"ஒற்றை அறை", sub:"தனிப் பயணிகளுக்கு · 1 அறை (F13)", price:R(RT.S.ac), priceNote:"AC, ஒரு இரவு GST உட்பட · Non-AC " + R(RT.S.nonac),
          facts:[["கட்டில்","ஒற்றைக் கட்டில்"],["விருந்தினர்","1 பெரியவர்"],["கூடுதல் கட்டில்","₹500 / இரவு"],["வருகை","24 மணி நேரமும்"]],
-         amen:["AC அல்லது Non-AC","மின்விசிறி","தொலைக்காட்சி","இலவச Wi-Fi","இலவச பார்க்கிங்","CCTV பாதுகாப்பு"], kitTitle:"அறை கிட்: ஒற்றை கிட்" }, kit:KIT1 }
+         amen:["AC அல்லது Non-AC","மின்விசிறி","தொலைக்காட்சி","இலவச Wi-Fi","இலவச பார்க்கிங்","CCTV பாதுகாப்பு","இலவச கிட்"], kitTitle:"அறை கிட்: ஒற்றை கிட்" }, kit:KIT1 }
 ];
 // wiki: if photo is empty, the photo is loaded from that Wikipedia article.
 // photo: your own file (e.g. "thirukadaiyur.jpg") or a Wikimedia Commons link; credit = Commons file page (shown as photo credit). Empty photo = neat placeholder.
@@ -658,15 +662,22 @@ document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.dataset.i18n] ??=
 const t = k => LANG === "ta" ? (TA[k] ?? EN[k] ?? EN_EXTRA[k]) : (EN[k] ?? EN_EXTRA[k]);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 
+// v13: live rate; with an MD discount today: old rate cut, new rate, "10% OFF"
+const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const R2 = n => "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+function priceBox(type){
+  const t = RT[type], p = window.SAC.pctOn ? window.SAC.pctOn(type, todayISO()) : 0, cut = n => Math.round(n * (100 - p)) / 100;
+  const note = (LANG === "ta" ? "AC, ஒரு இரவு GST உட்பட · Non-AC " : "AC, per night incl. GST · Non-AC ") + (p ? `<s>${R2(t.nonac)}</s>` : "") + R2(cut(t.nonac));
+  return `<div class="price"><b>${p ? `<s>${R2(t.ac)}</s>` : ""}${R2(cut(t.ac))}${p ? `<span class="off">${p}% OFF</span>` : ""}</b><span>${note}</span></div>`;
+}
 function renderRooms(){
   $("room-list").innerHTML = ROOMS.map(r => { const d = r[LANG]; return `
     <article class="room">
       <div class="photos">${r.photos.map(p => `<button type="button" data-photo="${p}" aria-label="${esc(d.name)}"><img src="${p}" alt="${esc(d.name)}" loading="lazy"></button>`).join("")}</div>
       <div class="rinfo">
-        <div class="rtop"><div><h3>${esc(d.name)}</h3><small>${esc(d.sub)}</small></div><div class="price"><b>${esc(d.price)}</b><span>${esc(d.priceNote)}</span></div></div>
+        <div class="rtop"><div><h3>${esc(d.name)}</h3><small>${esc(d.sub)}</small></div>${priceBox(r.type)}</div>
         <div class="facts">${d.facts.map(([k, v]) => `<div><span>${esc(k)}:</span> <b>${esc(v)}</b></div>`).join("")}</div>
-        <div class="chips">${d.amen.map(a => `<span>${esc(a)}</span>`).join("")}</div>
-        <div class="kit"><b>${esc(d.kitTitle)}</b><div>${r.kit[LANG].map(k => `<span>✓ ${esc(k)}</span>`).join("")}</div></div>
+        <div class="chips">${d.amen.map(a => `<span${/free kit|இலவச கிட்/i.test(a) ? ' class="free"' : ""}>${esc(a)}</span>`).join("")}</div>
         <div class="ractions"><a class="btn btn-teal" href="booking.html?type=${r.type}">${esc(t("bookRoom"))} →</a><a class="btn btn-out" href="#enquiry" data-room="${r.id}">${esc(t("enquireBtn"))}</a><a class="btn btn-out" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
     </article>`; }).join("");
@@ -733,13 +744,15 @@ const VAC = { status: {}, ok: false };
 function renderVac(){
   const S = window.SAC, all = S.allRooms(), free = r => !VAC.status[r];
   const nm = { D: LANG === "ta" ? "இரட்டை" : "Double", T: LANG === "ta" ? "மூவர்" : "Triple", S: LANG === "ta" ? "ஒற்றை" : "Single" };
-  $("vac").innerHTML = ["D", "T", "S"].map(k => `<div><b>${all.filter(r => S.typeOf(r) === k && free(r)).length}</b><strong>${nm[k]}</strong><small>${esc(t("bkFree"))} · ${LANG === "ta" ? "₹" + S.types[k].nonac.toLocaleString("en-IN") + " முதல்" : "from ₹" + S.types[k].nonac.toLocaleString("en-IN")}</small></div>`).join("");
+  $("vac").innerHTML = ["D", "T", "S"].map(k => `<div><b>${all.filter(r => S.typeOf(r) === k && free(r)).length}</b><strong>${nm[k]}</strong><small>${esc(t("bkFree"))} · ${LANG === "ta" ? "₹" + (S.rateOn ? S.rateOn(k, false, todayISO()) : S.types[k].nonac).toLocaleString("en-IN") + " முதல்" : "from ₹" + (S.rateOn ? S.rateOn(k, false, todayISO()) : S.types[k].nonac).toLocaleString("en-IN")}</small></div>`).join("");
   const order = (a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1));
   const lab = { STAIRS: LANG === "ta" ? "படி" : "Steps", REC: LANG === "ta" ? "வரவேற்பு" : "Recep&shy;tion", HK: LANG === "ta" ? "பராமரிப்பு" : "House<br>keeping", SHOP: LANG === "ta" ? "போட்டோ கடை" : "Photo shop" };
   const c = x => S.isRoom(x) ? `<span class="c ${VAC.status[x] || ""}">${x}</span>` : `<span class="c fx ${x.toLowerCase()}">${lab[x]}</span>`;
   const row = (a, k) => `<div class="mrow ${k}" style="grid-template-columns:repeat(${a.length},minmax(0,1fr))">${a.map(c).join("")}</div>`;
   $("mini").innerHTML = S.floors.map(f => { const rs = f.back.concat(f.front).filter(S.isRoom).sort(order); return `<div class="fl"><strong>${esc(f[LANG])} · ${rs[0]}–${rs[rs.length - 1]}</strong><div class="mbp ${f.entrance ? "ent" : ""}">${row(f.back, "b")}<div class="mcor">${f.entrance ? `<i>${LANG === "ta" ? "நுழைவு ▶" : "Entrance ▶"}</i>` : ""}</div>${row(f.front, "f")}</div></div>`; }).join("");
 }
+// v13: live rates + discount from the cottage app, then draw the rooms again
+if (window.SAC.loadRates) window.SAC.loadRates().then(ok => { if (ok) { renderRooms(); if ($("vac")) renderVac(); } });
 (function loadVac(){
   const S = window.SAC, loc = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), d0 = loc(new Date()), d1 = loc(new Date(Date.now() + 864e5));
   if (!S.live()) { renderVac(); return; }

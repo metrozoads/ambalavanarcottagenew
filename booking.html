@@ -207,6 +207,8 @@ html[lang="ta"] .title h1{font-size:clamp(22px,3vw,28px);line-height:1.35}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+s.was{color:#6B7785;font-weight:500;margin-right:2px}
+.off{display:inline-block;background:#DCFCE7;color:#166534;font-weight:800;font-size:11.5px;border-radius:999px;padding:1px 7px;vertical-align:middle}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;z-index:90;max-width:calc(100% - 32px);box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
 </style>
 </head>
@@ -474,11 +476,18 @@ const isG = no => String(no)[0] === "G";   // ground floor rooms are AC only
 function addRoom(no){ const ty = S.types[S.typeOf(no)]; st.rooms.push({ room: no, ac: st.ac || isG(no), beds: 0, adults: ty.adults, children: 0 }); st.rooms = sortR(st.rooms); }
 st.dout = qs.get("out") > st.din ? qs.get("out") : addDays(st.din, 1);
 
+const rateOn = (tk, ac, day) => S.rateOn ? S.rateOn(tk, ac, day) : (ac ? S.types[tk].ac : S.types[tk].nonac);
+// price label: "₹3,780" or "₹3,780 cut → ₹3,402 · 10% OFF" when the MD discount is on for the check-in date
+const priceLbl = (tk, ac, html) => { const base = ac ? S.types[tk].ac : S.types[tk].nonac, now = rateOn(tk, ac, st.din), p = S.pctOn ? S.pctOn(tk, st.din) : 0;
+  return !p ? inr(base) : html ? `<s class="was">${inr(base)}</s> ${inr(now)} <span class="off">${p}% OFF</span>` : `${inr(now)} −${p}%`; };
 function price(list){
   list = list || st.rooms; if (!list.length) return null;
   const n = Math.max(1, nightsOf(st.din, st.dout)), k = 100 / (100 + S.gstRate);
-  const lines = list.map(r => { const ty = S.types[S.typeOf(r.room)], rate = r.ac ? ty.ac : ty.nonac, bed = r.beds * S.extraBed;
-    return { room: r.room, ac: r.ac, beds: r.beds, adults: r.adults, children: r.children, ty, rate, bed, total: (rate + bed) * n, roomTaxable: r2(rate * n * k), bedTaxable: r2(bed * n * k) }; });
+  // v13: each night at that night's rate (MD discount by date); extra bed has no discount
+  const lines = list.map(r => { const tk = S.typeOf(r.room), ty = S.types[tk], list = r.ac ? ty.ac : ty.nonac, bed = r.beds * S.extraBed;
+    let roomAmt = 0; for (let i = 0; i < n; i++) roomAmt += rateOn(tk, r.ac, addDays(st.din, i)); roomAmt = r2(roomAmt);
+    const rate = r2(roomAmt / n), pct = S.pctOn ? S.pctOn(tk, st.din) : 0;
+    return { room: r.room, ac: r.ac, beds: r.beds, adults: r.adults, children: r.children, ty, rate, list, pct, roomAmt, bed, total: r2(roomAmt + bed * n), roomTaxable: r2(roomAmt * k), bedTaxable: r2(bed * n * k) }; });
   const total = lines.reduce((a, l) => a + l.total, 0);
   const tax = r2(total * S.gstRate / (100 + S.gstRate)), cgst = r2(tax / 2), sgst = r2(tax - cgst), taxable = r2(total - tax);
   // make the taxable lines add up exactly to the taxable total
@@ -573,7 +582,7 @@ function roomBtn(no){
   const s = st.status[no], ty = S.types[S.typeOf(no)];
   const sel = picked(no);
   const cls = s === "booked" ? "booked" : s === "hold" ? "hold" : sel ? "sel" : "";
-  const label = s === "booked" ? t("booked") : s === "hold" ? t("onhold") : sel ? "✓ " + t("selected") : inr(st.ac || isG(no) ? ty.ac : ty.nonac);
+  const label = s === "booked" ? t("booked") : s === "hold" ? t("onhold") : sel ? "✓ " + t("selected") : priceLbl(S.typeOf(no), st.ac || isG(no), false);
   const dis = s ? "disabled" : "";
   return `<button type="button" class="room ${cls} ${st.loading ? "loading" : ""}" data-room="${no}" ${dis} aria-pressed="${sel}" aria-label="${t("room")} ${no}, ${esc(ty[LANG])}, ${esc(label)}"><b>${no}</b><small>${esc(ty[LANG])}</small><small>${esc(label)}</small></button>`;
 }
@@ -605,8 +614,8 @@ function summaryCard(withSeg){
     return `<div style="${one ? "" : "border:1px solid #E6E9EE;border-radius:12px;padding:10px 12px;"}display:flex;flex-direction:column;gap:8px">
       <div class="row" style="align-items:baseline"><h3 style="${one ? "" : "font-size:17px"}">${t("room")} ${l.room}</h3><span>${withSeg && !one ? `<button type="button" class="btn btn-out" data-rm="${l.room}" style="padding:4px 10px;font-size:12.5px">✕ ${t("remove")}</button>` : t("floor_" + ri.floor)}</span></div>
       <span style="color:#33414F;font-size:14px">${ty[LANG]} · ${esc(ty.beds[LANG])} · ${ty.kit}-${t("kit")}</span>
-      ${withSeg && isG(l.room) ? `<span style="font-weight:700">${t("ac")} · ${inr(ty.ac)} <span class="small" style="font-weight:600">· ${t("acOnly")}</span></span>` : withSeg ? `<div class="seg" role="group" aria-label="AC / Non-AC ${l.room}"><button type="button" data-ac="${l.room}|1" aria-pressed="${l.ac}">${t("ac")} · ${inr(ty.ac)}</button><button type="button" data-ac="${l.room}|0" aria-pressed="${!l.ac}">${t("nonac")} · ${inr(ty.nonac)}</button></div>` : `<span style="font-weight:700">${l.ac ? t("ac") : t("nonac")}${st.step > 1 ? ` · ${l.adults} + ${l.children}` : ""}</span>`}
-      <div class="row"><span>${nights}</span><b>${inr(l.rate * p.n)}</b></div>
+      ${withSeg && isG(l.room) ? `<span style="font-weight:700">${t("ac")} · ${priceLbl(S.typeOf(l.room), true, true)} <span class="small" style="font-weight:600">· ${t("acOnly")}</span></span>` : withSeg ? `<div class="seg" role="group" aria-label="AC / Non-AC ${l.room}"><button type="button" data-ac="${l.room}|1" aria-pressed="${l.ac}">${t("ac")} · ${priceLbl(S.typeOf(l.room), true, true)}</button><button type="button" data-ac="${l.room}|0" aria-pressed="${!l.ac}">${t("nonac")} · ${priceLbl(S.typeOf(l.room), false, true)}</button></div>` : `<span style="font-weight:700">${l.ac ? t("ac") : t("nonac")}${st.step > 1 ? ` · ${l.adults} + ${l.children}` : ""}</span>`}
+      <div class="row"><span>${nights}${l.pct ? ` <span class="off">${l.pct}% OFF</span>` : ""}</span><b>${l.pct ? `<s class="was">${inr(l.list * p.n)}</s> ` : ""}${inr(l.roomAmt)}</b></div>
       ${l.beds ? `<div class="row"><span>${t("extraBed")} × ${l.beds}</span><b>${inr(l.bed * p.n)}</b></div>` : ""}
     </div>`; };
   return `<div class="card sum">
@@ -1016,7 +1025,7 @@ $("b-cottage").addEventListener("click", () => {
 /* start */
 applyLang(LANG);
 setStep(1);
-loadStatus();
+(S.loadRates ? S.loadRates() : Promise.resolve()).then(loadStatus);   // v13: live rates + MD discount first
 })();
 </script>
 </body>

@@ -34,9 +34,9 @@ window.SAC = {
 
   /* --- Rates per night, GST included --------------------------------- */
   types: {
-    D: { en: "Double", ta: "இரட்டை", ac: 2100, nonac: 1600, adults: 2, beds: { en: "Double bed", ta: "இரட்டைக் கட்டில்" }, kit: 2, photo: "room-twin.jpg" },
-    T: { en: "Triple", ta: "மூவர்",  ac: 3150, nonac: 2650, adults: 3, beds: { en: "3 beds", ta: "3 கட்டில்கள்" }, kit: 3, photo: "room-ac.jpg" },
-    S: { en: "Single", ta: "ஒற்றை",  ac: 1600, nonac: 1050, adults: 1, beds: { en: "Single bed", ta: "ஒற்றைக் கட்டில்" }, kit: 1, photo: "room-tv.jpg" }
+    D: { en: "Double", ta: "இரட்டை", ac: 2520, nonac: 1920, adults: 2, beds: { en: "Double bed", ta: "இரட்டைக் கட்டில்" }, kit: 2, photo: "room-twin.jpg" },
+    T: { en: "Triple", ta: "மூவர்",  ac: 3780, nonac: 3180, adults: 3, beds: { en: "3 beds", ta: "3 கட்டில்கள்" }, kit: 3, photo: "room-ac.jpg" },
+    S: { en: "Single", ta: "ஒற்றை",  ac: 1920, nonac: 1260, adults: 1, beds: { en: "Single bed", ta: "ஒற்றைக் கட்டில்" }, kit: 1, photo: "room-tv.jpg" }
   },
   extraBed: 500,            // per bed per night, GST included
   maxExtraBeds: 3,         // extra beds a room (each adds one adult)
@@ -77,4 +77,26 @@ window.SAC.rpc = function (fn, args) {
       return j;
     });
   });
+};
+
+/* v13: live rates + MD discount from the cottage app (the numbers above are only the fallback).
+   A discount lowers the room rate (not the extra bed) for stays on its dates. */
+window.SAC.discounts = [];
+window.SAC.pctOn = function (type, day) {
+  var p = 0;
+  (window.SAC.discounts || []).forEach(function (d) { if (day >= d.from_day && day <= d.to_day && String(d.types).indexOf(type) >= 0 && Number(d.pct) > p) p = Number(d.pct); });
+  return p;
+};
+window.SAC.rateOn = function (type, ac, day) {
+  var t = window.SAC.types[type], base = ac ? t.ac : t.nonac;
+  return Math.round(base * (100 - window.SAC.pctOn(type, day))) / 100;
+};
+window.SAC.loadRates = function () {
+  if (!window.SAC.live()) return Promise.resolve(false);
+  return window.SAC.rpc("rates", {}).then(function (j) {
+    (j && j.rates || []).forEach(function (r) { var t = window.SAC.types[r.type]; if (t) { t.ac = Number(r.ac); t.nonac = Number(r.nonac); } });
+    if (j && j.extra_bed) window.SAC.extraBed = Number(j.extra_bed);
+    window.SAC.discounts = (j && j.discounts) || [];
+    return true;
+  }).catch(function () { return false; });
 };
