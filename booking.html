@@ -185,6 +185,8 @@ html[lang="ta"] .title h1{font-size:clamp(22px,3vw,28px);line-height:1.35}
 .upi-id .btn{padding:8px 12px;font-size:13px}
 .utr{border-top:1px solid #EEF1F4;padding-top:16px;display:flex;flex-direction:column;gap:10px}
 .utr-row{display:flex;flex-wrap:wrap;gap:10px}
+.shot{display:flex;align-items:center;gap:10px;border:2px dashed #B7DDD9;background:#EEF8F6;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:700;color:#0F766E}
+.okm{color:#16A34A;font-weight:700}.badm{color:#B91C1C;font-weight:700}
 .utr-row input{flex:1 1 220px;font:700 18px var(--font);letter-spacing:.08em;padding:12px;border:1px solid #D7DDE4;border-radius:10px;min-width:0}
 .safe{background:var(--navy);color:#D5DEE8;border-radius:16px;padding:14px 16px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
 .safe svg{width:22px;height:22px;flex:none;color:#5EEAD4}
@@ -300,6 +302,9 @@ html[lang="ta"] .title h1{font-size:clamp(22px,3vw,28px);line-height:1.35}
             <input id="g-utr" inputmode="numeric" maxlength="22" placeholder="e.g. 432198765012" aria-label="UPI transaction number (UTR)">
             <button class="btn btn-dark" type="button" id="b-confirm"></button>
           </div>
+          <b style="font-size:15px;margin-top:4px" data-t="shotH"></b>
+          <label class="shot" for="g-shot" id="shotL"></label><input type="file" id="g-shot" accept="image/*" hidden>
+          <span class="small" id="shotMsg"></span>
           <span class="err" id="e-utr" hidden></span>
         </div>
       </div>
@@ -374,13 +379,16 @@ const W = {
     payH:"Pay {a} with UPI", p3:"On a phone: tap the button, choose your UPI app. The amount is already filled in. Enter your UPI PIN to pay.",
     payBtn:"Pay {a} with a UPI app", opens:"Opens", orScan:"OR SCAN THIS QR WITH ANY UPI APP", upiId:"UPI ID", copy:"Copy", copied:"Copied",
     amtNote:"Amount: <b>{a}</b> · Note: <b>{c}</b>", qrNote:"The QR already has the amount and your booking number.",
+    acOnly:"ground floor rooms are AC", shotH:"Upload the payment screenshot", shotBtn:"⬆ Upload the GPay / PhonePe / Paytm screenshot",
+    shotRead:"Reading the screenshot…", shotOk:"✓ UTR {u} found in the screenshot", shotBad:"✗ {u} is not in the screenshot. Check the UTR or upload a clearer screenshot.",
+    shotNeed:"Upload the payment screenshot. The UTR must be readable in it.", shotLoad:"Could not read the screenshot. Check the internet and try again.",
     utrH:"After paying, enter the 12-digit UTR / transaction number", utrP:"Find it in your UPI app under this payment (UPI Ref No / UTR). The cottage checks it with the bank.",
     confirm:"I have paid · Confirm", errUtr:"Enter the 12-digit UTR number from your UPI app.", confirming:"Confirming…",
     safe:"You pay straight to the cottage's UPI. We never see your UPI PIN.", editDetails:"← Edit details",
     doneH:"Booked for you: {r}!", doneLine:"Booking <b>{c}</b> · {d} · {a} paid by UPI",
-    doneNote:"Your invoice has been downloaded. Show the receipt and a photo ID at the reception.",
+    doneNote:"Your payment receipt has been downloaded. Show it and a photo ID at the reception. The tax invoice is given at check-out.",
     sendWa:"Send to my WhatsApp", dlInv:"Download invoice (PDF)", dlRcp:"Download receipt (PDF)", tellCottage:"Send booking to the cottage",
-    waHow:"\"Send to my WhatsApp\" opens WhatsApp with the invoice and receipt attached. Choose a chat (your own number, family or office) and tap Send.",
+    waHow:"\"Send to my WhatsApp\" opens WhatsApp with the receipt attached. Choose a chat (your own number, family or office) and tap Send.",
     waDesk:"Invoice and receipt downloaded. WhatsApp is opening: choose a chat, attach the two PDFs and send.",
     invH:"Tax invoice", rcpH:"Payment receipt", backSite:"← Back to website",
     demo:"Demo mode: room lock is kept only on this device. Connect the database before going live.",
@@ -418,13 +426,16 @@ const W = {
     payH:"UPI-ல் {a} செலுத்துங்கள்", p3:"மொபைலில்: பொத்தானைத் தொட்டு உங்கள் UPI செயலியைத் தேர்ந்தெடுங்கள். தொகை ஏற்கனவே நிரப்பப்பட்டிருக்கும். UPI PIN உள்ளிட்டு செலுத்துங்கள்.",
     payBtn:"UPI செயலியில் {a} செலுத்த", opens:"திறக்கும்:", orScan:"அல்லது எந்த UPI செயலியிலும் இந்த QR-ஐ ஸ்கேன் செய்யுங்கள்", upiId:"UPI ID", copy:"நகலெடு", copied:"நகலெடுக்கப்பட்டது",
     amtNote:"தொகை: <b>{a}</b> · குறிப்பு: <b>{c}</b>", qrNote:"QR-ல் தொகையும் முன்பதிவு எண்ணும் ஏற்கனவே உள்ளன.",
+    acOnly:"தரைத்தள அறைகள் AC மட்டும்", shotH:"பணம் செலுத்திய screenshot-ஐ பதிவேற்றுங்கள்", shotBtn:"⬆ GPay / PhonePe / Paytm screenshot பதிவேற்ற",
+    shotRead:"Screenshot படிக்கப்படுகிறது…", shotOk:"✓ UTR {u} screenshot-ல் உள்ளது", shotBad:"✗ {u} screenshot-ல் இல்லை. UTR-ஐ சரிபார்க்கவும் அல்லது தெளிவான screenshot பதிவேற்றவும்.",
+    shotNeed:"பணம் செலுத்திய screenshot-ஐ பதிவேற்றுங்கள். அதில் UTR தெரிய வேண்டும்.", shotLoad:"Screenshot-ஐ படிக்க முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
     utrH:"பணம் செலுத்திய பின் 12 இலக்க UTR / பரிவர்த்தனை எண்ணை உள்ளிடுங்கள்", utrP:"உங்கள் UPI செயலியில் இந்தப் பணம் செலுத்தலின் கீழ் (UPI Ref No / UTR) இருக்கும்.",
     confirm:"பணம் செலுத்தினேன் · உறுதி செய்", errUtr:"UPI செயலியில் உள்ள 12 இலக்க UTR எண்ணை உள்ளிடுங்கள்.", confirming:"உறுதி செய்கிறது…",
     safe:"நீங்கள் நேரடியாகக் குடிலின் UPI-க்குச் செலுத்துகிறீர்கள். உங்கள் UPI PIN எங்களுக்குத் தெரியாது.", editDetails:"← விவரங்களைத் திருத்த",
     doneH:"{r} உங்களுக்கு முன்பதிவாகிவிட்டது!", doneLine:"முன்பதிவு <b>{c}</b> · {d} · UPI-ல் {a} செலுத்தப்பட்டது",
-    doneNote:"உங்கள் பில் பதிவிறக்கப்பட்டது. வரவேற்பில் ரசீதையும் புகைப்பட அடையாள அட்டையையும் காட்டுங்கள்.",
+    doneNote:"உங்கள் பணம் பெற்ற ரசீது பதிவிறக்கப்பட்டது. வரவேற்பில் அதையும் புகைப்பட அடையாள அட்டையையும் காட்டுங்கள். வரி விலைப்பட்டியல் (Tax invoice) அறை காலி செய்யும் போது வழங்கப்படும்.",
     sendWa:"என் WhatsApp-க்கு அனுப்ப", dlInv:"பில் பதிவிறக்கம் (PDF)", dlRcp:"ரசீது பதிவிறக்கம் (PDF)", tellCottage:"குடிலுக்கு முன்பதிவை அனுப்ப",
-    waHow:"\"என் WhatsApp-க்கு அனுப்ப\" அழுத்தினால் பில்லும் ரசீதும் இணைக்கப்பட்டு WhatsApp திறக்கும். ஒரு chat-ஐத் தேர்ந்தெடுத்து Send அழுத்துங்கள்.",
+    waHow:"\"என் WhatsApp-க்கு அனுப்ப\" அழுத்தினால் ரசீது இணைக்கப்பட்டு WhatsApp திறக்கும். ஒரு chat-ஐத் தேர்ந்தெடுத்து Send அழுத்துங்கள்.",
     waDesk:"பில்லும் ரசீதும் பதிவிறக்கப்பட்டன. WhatsApp திறக்கிறது: chat-ஐத் தேர்ந்தெடுத்து இரண்டு PDF-களையும் இணைத்து அனுப்புங்கள்.",
     invH:"வரி விலைப்பட்டியல் (Tax invoice)", rcpH:"பணம் பெற்ற ரசீது", backSite:"← இணையதளத்திற்கு",
     demo:"டெமோ முறை: அறை பூட்டு இந்தச் சாதனத்தில் மட்டும். நேரலைக்கு முன் தரவுத்தளத்தை இணைக்கவும்.",
@@ -459,7 +470,8 @@ const MAXR = 23;   // book as many rooms as are free
 const sortR = a => a.slice().sort((x, y) => x.room[0] === y.room[0] ? parseInt(x.room.slice(1)) - parseInt(y.room.slice(1)) : x.room[0] === "G" ? -1 : 1);
 const picked = no => st.rooms.some(r => r.room === no);
 const rText = list => { const l = (list || st.rooms).map(r => r.room || r); return (l.length > 1 ? t("roomsW") : t("room")) + " " + l.join(", "); };
-function addRoom(no){ const ty = S.types[S.typeOf(no)]; st.rooms.push({ room: no, ac: st.ac, beds: 0, adults: ty.adults, children: 0 }); st.rooms = sortR(st.rooms); }
+const isG = no => String(no)[0] === "G";   // ground floor rooms are AC only
+function addRoom(no){ const ty = S.types[S.typeOf(no)]; st.rooms.push({ room: no, ac: st.ac || isG(no), beds: 0, adults: ty.adults, children: 0 }); st.rooms = sortR(st.rooms); }
 st.dout = qs.get("out") > st.din ? qs.get("out") : addDays(st.din, 1);
 
 function price(list){
@@ -561,7 +573,7 @@ function roomBtn(no){
   const s = st.status[no], ty = S.types[S.typeOf(no)];
   const sel = picked(no);
   const cls = s === "booked" ? "booked" : s === "hold" ? "hold" : sel ? "sel" : "";
-  const label = s === "booked" ? t("booked") : s === "hold" ? t("onhold") : sel ? "✓ " + t("selected") : inr(st.ac ? ty.ac : ty.nonac);
+  const label = s === "booked" ? t("booked") : s === "hold" ? t("onhold") : sel ? "✓ " + t("selected") : inr(st.ac || isG(no) ? ty.ac : ty.nonac);
   const dis = s ? "disabled" : "";
   return `<button type="button" class="room ${cls} ${st.loading ? "loading" : ""}" data-room="${no}" ${dis} aria-pressed="${sel}" aria-label="${t("room")} ${no}, ${esc(ty[LANG])}, ${esc(label)}"><b>${no}</b><small>${esc(ty[LANG])}</small><small>${esc(label)}</small></button>`;
 }
@@ -593,7 +605,7 @@ function summaryCard(withSeg){
     return `<div style="${one ? "" : "border:1px solid #E6E9EE;border-radius:12px;padding:10px 12px;"}display:flex;flex-direction:column;gap:8px">
       <div class="row" style="align-items:baseline"><h3 style="${one ? "" : "font-size:17px"}">${t("room")} ${l.room}</h3><span>${withSeg && !one ? `<button type="button" class="btn btn-out" data-rm="${l.room}" style="padding:4px 10px;font-size:12.5px">✕ ${t("remove")}</button>` : t("floor_" + ri.floor)}</span></div>
       <span style="color:#33414F;font-size:14px">${ty[LANG]} · ${esc(ty.beds[LANG])} · ${ty.kit}-${t("kit")}</span>
-      ${withSeg ? `<div class="seg" role="group" aria-label="AC / Non-AC ${l.room}"><button type="button" data-ac="${l.room}|1" aria-pressed="${l.ac}">${t("ac")} · ${inr(ty.ac)}</button><button type="button" data-ac="${l.room}|0" aria-pressed="${!l.ac}">${t("nonac")} · ${inr(ty.nonac)}</button></div>` : `<span style="font-weight:700">${l.ac ? t("ac") : t("nonac")}${st.step > 1 ? ` · ${l.adults} + ${l.children}` : ""}</span>`}
+      ${withSeg && isG(l.room) ? `<span style="font-weight:700">${t("ac")} · ${inr(ty.ac)} <span class="small" style="font-weight:600">· ${t("acOnly")}</span></span>` : withSeg ? `<div class="seg" role="group" aria-label="AC / Non-AC ${l.room}"><button type="button" data-ac="${l.room}|1" aria-pressed="${l.ac}">${t("ac")} · ${inr(ty.ac)}</button><button type="button" data-ac="${l.room}|0" aria-pressed="${!l.ac}">${t("nonac")} · ${inr(ty.nonac)}</button></div>` : `<span style="font-weight:700">${l.ac ? t("ac") : t("nonac")}${st.step > 1 ? ` · ${l.adults} + ${l.children}` : ""}</span>`}
       <div class="row"><span>${nights}</span><b>${inr(l.rate * p.n)}</b></div>
       ${l.beds ? `<div class="row"><span>${t("extraBed")} × ${l.beds}</span><b>${inr(l.bed * p.n)}</b></div>` : ""}
     </div>`; };
@@ -629,7 +641,7 @@ function renderSteppers(){
     r.adults = Math.max(1, Math.min(r.adults, ty.adults + r.beds));
     const rows = [
       ["adults", t("adults"), t("adultsH", { n: ty.adults + r.beds }), r.adults, 1, ty.adults + r.beds],
-      ["children", t("children"), t("childrenH"), r.children, 0, 3],
+      ["children", t("children"), t("childrenH"), r.children, 0, 20],
       ["beds", t("beds"), t("bedsH"), r.beds, 0, S.maxExtraBeds]
     ];
     return (many ? `<b style="grid-column:1/-1;font-size:15px;margin-top:4px">${t("room")} ${r.room} · ${esc(ty[LANG])}</b>` : "") +
@@ -640,7 +652,7 @@ $("steppers").addEventListener("click", e => {
   const b = e.target.closest("button[data-k]"); if (!b) return;
   const r = st.rooms.find(x => x.room === b.dataset.r); if (!r) return;
   const k = b.dataset.k, ty = S.types[S.typeOf(r.room)];
-  const lim = { adults: [1, ty.adults + r.beds], children: [0, 3], beds: [0, S.maxExtraBeds] }[k];
+  const lim = { adults: [1, ty.adults + r.beds], children: [0, 20], beds: [0, S.maxExtraBeds] }[k];
   r[k] = Math.max(lim[0], Math.min(lim[1], r[k] + Number(b.dataset.d)));
   if (k === "beds") r.adults = Math.min(r.adults, ty.adults + r.beds);
   render();
@@ -702,6 +714,7 @@ function render(){
     $("b-confirm").disabled = !!st.busy;
     $("side3").innerHTML = summaryCard(false);
     drawQR();
+    shotUi();
   }
   if (st.step === 4 && st.booking){
     const b = st.booking;
@@ -727,7 +740,7 @@ document.addEventListener("click", e => {
     render(); if (innerWidth < 960 && st.rooms.length === 1) $("side1").scrollIntoView({ behavior: "smooth", block: "start" }); return;
   }
   const sb = e.target.closest(".seg button[data-ac]");
-  if (sb){ const [no, v] = sb.dataset.ac.split("|"), r = st.rooms.find(x => x.room === no); if (r) r.ac = v === "1"; render(); return; }
+  if (sb){ const [no, v] = sb.dataset.ac.split("|"), r = st.rooms.find(x => x.room === no); if (r) r.ac = isG(no) || v === "1"; render(); return; }
   const rm = e.target.closest("[data-rm]");
   if (rm && st.step === 1){ st.rooms = st.rooms.filter(r => r.room !== rm.dataset.rm); render(); return; }
   if (e.target.closest("#b-hold")) return doHold();
@@ -770,28 +783,57 @@ $("b-copy").addEventListener("click", () => {
   const done = () => { $("b-copy").textContent = t("copied"); setTimeout(() => { $("b-copy").textContent = t("copy"); }, 2000); };
   if (navigator.clipboard) navigator.clipboard.writeText(S.upiId).then(done, done); else done();
 });
-$("b-confirm").addEventListener("click", () => {
-  const utr = $("g-utr").value.replace(/\s/g, "");
+/* ---------- payment screenshot: the UTR must be readable in it ---------- */
+const TESS = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js";
+let shot = null, shotText = "", reading = null, tessP = null;
+const loadTess = () => tessP || (tessP = new Promise((ok, no) => { const x = document.createElement("script"); x.src = TESS; x.onload = ok; x.onerror = () => { tessP = null; no(new Error("load")); }; document.head.appendChild(x); }));
+const norm = v => String(v || "").toUpperCase().replace(/[OQD]/g, "0").replace(/[IL|]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2").replace(/[^A-Z0-9]/g, "");
+const utrNow = () => $("g-utr").value.replace(/\s/g, "").toUpperCase();
+const matched = () => { const u = norm(utrNow()); return !!shot && u.length >= 12 && norm(shotText).includes(u); };
+function shotUi(){
+  $("shotL").textContent = shot ? "🖼 " + shot.name : t("shotBtn");
+  const u = utrNow(), m = $("shotMsg");
+  m.innerHTML = !shot ? "" : reading ? t("shotRead") : !u ? "" : matched() ? `<span class="okm">${esc(t("shotOk", { u }))}</span>` : `<span class="badm">${esc(t("shotBad", { u }))}</span>`;
+}
+$("g-shot").addEventListener("change", e => {
+  shot = e.target.files[0] || null; shotText = "";
+  if (shot) reading = loadTess().then(() => window.Tesseract.recognize(shot, "eng")).then(r => { shotText = (r && r.data && r.data.text) || ""; })
+    .catch(() => { toast(t("shotLoad")); }).finally(() => { reading = null; shotUi(); });
+  shotUi();
+});
+$("g-utr").addEventListener("input", shotUi);
+function shotB64(){
+  return createImageBitmap(shot).then(img => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.82).split(",")[1]; });
+}
+$("b-confirm").addEventListener("click", async () => {
+  const utr = utrNow();
   const ok = /^\d{12}$/.test(utr) || /^[A-Za-z0-9]{12,22}$/.test(utr);
   $("e-utr").hidden = ok; $("e-utr").textContent = t("errUtr");
   if (!ok) { $("g-utr").focus(); return; }
+  if (!shot) { $("e-utr").hidden = false; $("e-utr").textContent = t("shotNeed"); return; }
+  if (reading) { st.busy = true; render(); await reading; st.busy = false; render(); }
+  if (!matched()) { $("e-utr").hidden = false; $("e-utr").textContent = t("shotBad", { u: utr }); shotUi(); return; }
+  let b64 = ""; try { b64 = await shotB64(); } catch (e) { $("e-utr").hidden = false; $("e-utr").textContent = t("shotLoad"); return; }
   const p = price();
-  const details = Object.assign({}, st.guest, { amount: p.total, lang: LANG,
+  const details = Object.assign({}, st.guest, { amount: p.total, lang: LANG, matched: true, shot_b64: b64, shot_type: "image/jpeg",
     rooms: st.rooms.map(r => ({ room: r.room, ac: r.ac, extra_beds: r.beds, adults: r.adults, children: r.children })),
     ac: st.rooms[0].ac, adults: p.adults, children: p.children, extra_beds: st.rooms[0].beds });
   st.busy = true; render();
   DB.confirm(tokens(), details, utr).then(res => {
     st.busy = false; clearInterval(timer);
     st.booking = {
-      code: res.code || st.hold.grp, invoice_no: res.invoice_no, receipt_no: res.receipt_no || res.invoice_no, paid_at: res.paid_at || new Date().toISOString(),
+      code: res.code || st.hold.grp, invoice_no: null, receipt_no: res.pay_no || res.receipt_no || ("RCP-" + (res.code || st.hold.grp)), paid_at: res.paid_at || new Date().toISOString(),
       total: Number(res.amount || p.total), rooms: st.rooms.map(r => Object.assign({}, r)), din: st.din, dout: st.dout, adults: p.adults, children: p.children, utr, guest: st.guest, p
     };
     try { localStorage.setItem("sac-last-booking", JSON.stringify(st.booking)); } catch (e) {}
     setStep(4);
-    renderDocs().then(() => { download(st.files.inv); });
+    renderDocs().then(() => { download(st.files.rcp); });
   }).catch(err => {
     st.busy = false; render();
     const m = String(err.code || err.message);
+    if (m.includes("UTR_MISMATCH")) { $("e-utr").hidden = false; $("e-utr").textContent = t("shotBad", { u: utr }); return; }
     $("e-utr").hidden = false;
     $("e-utr").textContent = m.includes("ROOM_TAKEN") ? t("taken", { r: rText() }) : t("confirmErr", { e: err.message });
   });
@@ -887,11 +929,12 @@ function drawReceipt(b){
   row("Payment mode", "UPI");
   row("Paid to (UPI ID)", S.upiId);
   row("UPI transaction (UTR)", b.utr);
-  row("Against invoice", b.invoice_no);
-  row("Booking", b.code + " · " + (b.p.lines.length > 1 ? "Rooms " + b.p.lines.map(l => l.room).join(", ") : "Room " + b.p.lines[0].room + " · " + b.p.lines[0].ty.en + " " + (b.p.lines[0].ac ? "AC" : "Non-AC")));
+  row("Tax invoice", "Given at check-out");
+  row("Booking", b.code + " · " + (b.p.lines.length > 1 ? "Rooms " + b.p.lines.map(l => l.room).join(", ") : "Room " + b.p.lines[0].room + " · " + b.p.lines[0].ty.en + " " + (b.p.lines[0].ac ? "AC" : "Non-AC") + (b.p.lines[0].beds ? " + " + b.p.lines[0].beds + " extra bed" + (b.p.lines[0].beds > 1 ? "s" : "") : "")));
+  row("Guests", b.adults + (b.adults > 1 ? " adults" : " adult") + (b.children ? " · " + b.children + (b.children > 1 ? " children" : " child") : ""));
   row("Stay", fmtDen(b.din) + " → " + fmtDen(b.dout));
   y += 20;
-  wrap(g, "Show this receipt and a photo ID at the reception. Check-in any time, 24 hours. For help, WhatsApp " + B.phone + ".", M, y, 1080, 30, { s: 20, c: "#33414F" });
+  wrap(g, "Show this receipt and a photo ID at the reception. Stay is 24 hours a night from your check-in time. The tax invoice is given at check-out. For help, WhatsApp " + B.phone + ".", M, y, 1080, 30, { s: 20, c: "#33414F" });
   txt(g, "For " + B.name, 1160, 1560, { w: 700, s: 22, a: "right" });
   txt(g, "This is a computer-generated receipt.", M, 1660, { s: 17, c: "#8A95A3" });
   return c;
@@ -925,14 +968,11 @@ function jpegPdf(canvas){
 function renderDocs(){
   const b = st.booking;
   return (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => logoImg.complete ? 0 : new Promise(r => { logoImg.onload = logoImg.onerror = r; })).then(() => {
-    const ci = drawInvoice(b), cr = drawReceipt(b);
-    $("img-inv").src = ci.toDataURL("image/jpeg", 0.85);
+    const cr = drawReceipt(b);
     $("img-rcp").src = cr.toDataURL("image/jpeg", 0.85);
+    $("img-inv").closest(".doc").hidden = true; $("b-inv").hidden = true;   // the tax invoice is made at check-out
     const safe = s => s.replace(/[^\w-]+/g, "-");
-    st.files = {
-      inv: new File([jpegPdf(ci)], "Invoice-" + safe(b.invoice_no) + ".pdf", { type: "application/pdf" }),
-      rcp: new File([jpegPdf(cr)], "Receipt-" + safe(b.receipt_no) + ".pdf", { type: "application/pdf" })
-    };
+    st.files = { rcp: new File([jpegPdf(cr)], "Receipt-" + safe(b.receipt_no) + ".pdf", { type: "application/pdf" }) };
   });
 }
 function download(file){
@@ -944,11 +984,11 @@ function waText(){
   return [
     "Sri Ambalavanar Cottage, Mayiladuthurai",
     "Booking " + b.code + " is CONFIRMED.",
-    b.p.lines.map(l => "Room " + l.room + " · " + l.ty.en + " " + (l.ac ? "AC" : "Non-AC") + (l.beds ? " + extra bed" : "")).join("\n"),
+    b.p.lines.map(l => "Room " + l.room + " · " + l.ty.en + " " + (l.ac ? "AC" : "Non-AC") + (l.beds ? " + " + l.beds + " extra bed" + (l.beds > 1 ? "s" : "") : "")).join("\n"),
     "Check-in: " + fmtDen(b.din) + " · Check-out: " + fmtDen(b.dout),
     "Guest: " + b.guest.name,
     "Paid: " + inr(b.total) + " by UPI (UTR " + b.utr + ")",
-    "Invoice: " + b.invoice_no,
+    "Receipt: " + b.receipt_no + " · tax invoice at check-out",
     "Address: Door No. 17, Mayuranathar Sannathi Street, Mayiladuthurai 609 001",
     "Map: https://maps.google.com/?q=Sri+Ambalavanar+Cottage+Mayiladuthurai"
   ].join("\n");
@@ -957,11 +997,11 @@ $("b-inv").addEventListener("click", () => st.files && download(st.files.inv));
 $("b-rcp").addEventListener("click", () => st.files && download(st.files.rcp));
 $("b-wa").addEventListener("click", () => {
   if (!st.files) { toast(t("preparing")); return; }
-  const files = [st.files.inv, st.files.rcp];
+  const files = [st.files.rcp];
   if (navigator.canShare && navigator.canShare({ files })){
     navigator.share({ files, text: waText(), title: "Booking " + st.booking.code }).catch(() => {});
   } else {
-    download(st.files.inv); setTimeout(() => download(st.files.rcp), 600);
+    download(st.files.rcp);
     toast(t("waDesk"));
     window.open("https://wa.me/?text=" + encodeURIComponent(waText()), "_blank", "noopener");
   }

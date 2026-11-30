@@ -39,7 +39,7 @@ window.SAC = {
     S: { en: "Single", ta: "ஒற்றை",  ac: 1600, nonac: 1050, adults: 1, beds: { en: "Single bed", ta: "ஒற்றைக் கட்டில்" }, kit: 1, photo: "room-tv.jpg" }
   },
   extraBed: 500,            // per bed per night, GST included
-  maxExtraBeds: 1,
+  maxExtraBeds: 3,         // extra beds a room (each adds one adult)
   childFreeBelow: 12,
 
   /* --- Floor plan (from the cottage blueprint) ------------------------
