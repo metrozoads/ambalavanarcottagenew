@@ -107,3 +107,29 @@ window.SAC.loadRates = function () {
     return true;
   }).catch(function () { return false; });
 };
+
+/* v23: dates always show as DD/MM/YYYY (the browser picker stays the same) */
+(function () {
+  var css = document.createElement("style");
+  css.textContent = ".dmy-wrap{position:relative;display:block}.dmy-wrap>input[type=date]{color:transparent!important;width:100%}" +
+    ".dmy-wrap>input[type=date]::-webkit-datetime-edit{opacity:0}.dmy-wrap>input[type=date]:focus{color:transparent!important}" +
+    ".dmy-show{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding-left:14px;pointer-events:none;font:inherit;font-weight:600;color:inherit}";
+  document.head.appendChild(css);
+  var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  function fmt(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v.slice(8, 10) + "/" + v.slice(5, 7) + "/" + v.slice(0, 4) : "DD/MM/YYYY"; }
+  function enhance(el) {
+    if (el.dataset.dmy) return; el.dataset.dmy = "1";
+    var ink = getComputedStyle(el).color;
+    var wrap = document.createElement("span"); wrap.className = "dmy-wrap";
+    el.parentNode.insertBefore(wrap, el); wrap.appendChild(el);
+    var show = document.createElement("span"); show.className = "dmy-show"; wrap.appendChild(show);
+    var cs = getComputedStyle(el); show.style.paddingLeft = (parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth)) + "px"; show.style.fontSize = cs.fontSize; show.style.color = ink;
+    var paint = function () { show.textContent = fmt(desc.get.call(el)); };
+    Object.defineProperty(el, "value", { configurable: true, get: function () { return desc.get.call(el); }, set: function (v) { desc.set.call(el, v); paint(); } });
+    el.addEventListener("input", paint); el.addEventListener("change", paint);
+    el.addEventListener("click", function () { try { el.showPicker(); } catch (e) {} });
+    paint();
+  }
+  function run() { Array.prototype.forEach.call(document.querySelectorAll('input[type="date"]'), enhance); }
+  run(); document.addEventListener("DOMContentLoaded", run);
+})();
