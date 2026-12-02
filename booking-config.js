@@ -87,8 +87,14 @@ window.SAC.pctOn = function (type, day) {
   (window.SAC.discounts || []).forEach(function (d) { if (day >= d.from_day && day <= d.to_day && String(d.types).indexOf(type) >= 0 && Number(d.pct) > p) p = Number(d.pct); });
   return p;
 };
-window.SAC.rateOn = function (type, ac, day) {
-  var t = window.SAC.types[type], base = ac ? t.ac : t.nonac;
+/* v21: a room can have its own price set by the MD (else the room type price) */
+window.SAC.roomRates = {};
+window.SAC.baseOf = function (type, ac, room) {
+  var t = window.SAC.types[type], o = room && window.SAC.roomRates[room], v = o && (ac ? o.ac_rate : o.nonac_rate);
+  return v != null ? Number(v) : (ac ? t.ac : t.nonac);
+};
+window.SAC.rateOn = function (type, ac, day, room) {
+  var base = window.SAC.baseOf(type, ac, room);
   return Math.round(base * (100 - window.SAC.pctOn(type, day))) / 100;
 };
 window.SAC.loadRates = function () {
@@ -97,6 +103,7 @@ window.SAC.loadRates = function () {
     (j && j.rates || []).forEach(function (r) { var t = window.SAC.types[r.type]; if (t) { t.ac = Number(r.ac); t.nonac = Number(r.nonac); } });
     if (j && j.extra_bed) window.SAC.extraBed = Number(j.extra_bed);
     window.SAC.discounts = (j && j.discounts) || [];
+    window.SAC.roomRates = {}; (j && j.rooms || []).forEach(function (r) { window.SAC.roomRates[r.room] = r; });
     return true;
   }).catch(function () { return false; });
 };
