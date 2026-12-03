@@ -390,7 +390,7 @@ const W = {
     utrH:"After paying, enter the 12-digit UTR / transaction number", utrP:"Find it in your UPI app under this payment (UPI Ref No / UTR). The cottage checks it with the bank.",
     confirm:"I have paid · Confirm", errUtr:"Enter the 12-digit UTR number from your UPI app.", confirming:"Confirming…",
     safe:"You pay straight to the cottage's UPI. We never see your UPI PIN.", editDetails:"← Edit details",
-    doneH:"Booked for you: {r}!", doneLine:"Booking <b>{c}</b> · {d} · {a} paid by UPI",
+    doneH:"Booked for you: {r}!", doneLine:"{d} · {a} paid by UPI",
     doneNote:"Your payment receipt has been downloaded. Show it and a photo ID at the reception. The tax invoice is given at check-out.",
     sendWa:"Send to my WhatsApp", dlInv:"Download invoice (PDF)", dlRcp:"Download receipt (PDF)", tellCottage:"Send booking to the cottage",
     waHow:"\"Send to my WhatsApp\" opens WhatsApp with the receipt attached. Choose a chat (your own number, family or office) and tap Send.",
@@ -437,7 +437,7 @@ const W = {
     utrH:"பணம் செலுத்திய பின் 12 இலக்க UTR / பரிவர்த்தனை எண்ணை உள்ளிடுங்கள்", utrP:"உங்கள் UPI செயலியில் இந்தப் பணம் செலுத்தலின் கீழ் (UPI Ref No / UTR) இருக்கும்.",
     confirm:"பணம் செலுத்தினேன் · உறுதி செய்", errUtr:"UPI செயலியில் உள்ள 12 இலக்க UTR எண்ணை உள்ளிடுங்கள்.", confirming:"உறுதி செய்கிறது…",
     safe:"நீங்கள் நேரடியாகக் குடிலின் UPI-க்குச் செலுத்துகிறீர்கள். உங்கள் UPI PIN எங்களுக்குத் தெரியாது.", editDetails:"← விவரங்களைத் திருத்த",
-    doneH:"{r} உங்களுக்கு முன்பதிவாகிவிட்டது!", doneLine:"முன்பதிவு <b>{c}</b> · {d} · UPI-ல் {a} செலுத்தப்பட்டது",
+    doneH:"{r} உங்களுக்கு முன்பதிவாகிவிட்டது!", doneLine:"{d} · UPI-ல் {a} செலுத்தப்பட்டது",
     doneNote:"உங்கள் பணம் பெற்ற ரசீது பதிவிறக்கப்பட்டது. வரவேற்பில் அதையும் புகைப்பட அடையாள அட்டையையும் காட்டுங்கள். வரி விலைப்பட்டியல் (Tax invoice) அறை காலி செய்யும் போது வழங்கப்படும்.",
     sendWa:"என் WhatsApp-க்கு அனுப்ப", dlInv:"பில் பதிவிறக்கம் (PDF)", dlRcp:"ரசீது பதிவிறக்கம் (PDF)", tellCottage:"குடிலுக்கு முன்பதிவை அனுப்ப",
     waHow:"\"என் WhatsApp-க்கு அனுப்ப\" அழுத்தினால் ரசீது இணைக்கப்பட்டு WhatsApp திறக்கும். ஒரு chat-ஐத் தேர்ந்தெடுத்து Send அழுத்துங்கள்.",
@@ -897,7 +897,6 @@ function drawInvoice(b){
   txt(g, many ? p.lines.length + " rooms: " + p.lines.map(l => l.room).join(", ") : "Room " + p.lines[0].room + " · " + ty.en + " · " + (p.lines[0].ac ? "AC" : "Non-AC"), M + 560, 386, { w: 800, s: 24 });
   txt(g, fmtDen(b.din) + "  →  " + fmtDen(b.dout) + "  (" + p.n + (p.n > 1 ? " nights)" : " night)"), M + 560, 420, { s: 20 });
   txt(g, b.adults + (b.adults > 1 ? " adults" : " adult") + (b.children ? " · " + b.children + (b.children > 1 ? " children" : " child") + " (below 12, free)" : ""), M + 560, 450, { s: 20 });
-  txt(g, "Booking: " + b.code, M + 560, 484, { s: 19, c: "#33414F" });
   // table
   let y = 580;
   const cols = [M, M + 560, M + 720, M + 860];
@@ -943,7 +942,7 @@ function drawReceipt(b){
   row("Paid to (UPI ID)", S.upiId);
   row("UPI transaction (UTR)", b.utr);
   row("Tax invoice", "Given at check-out");
-  row("Booking", b.code + " · " + (b.p.lines.length > 1 ? "Rooms " + b.p.lines.map(l => l.room).join(", ") : "Room " + b.p.lines[0].room + " · " + b.p.lines[0].ty.en + " " + (b.p.lines[0].ac ? "AC" : "Non-AC") + (b.p.lines[0].beds ? " + " + b.p.lines[0].beds + " extra bed" + (b.p.lines[0].beds > 1 ? "s" : "") : "")));
+  row(b.p.lines.length > 1 ? "Rooms" : "Room", (b.p.lines.length > 1 ? b.p.lines.map(l => l.room).join(", ") : b.p.lines[0].room + " · " + b.p.lines[0].ty.en + " " + (b.p.lines[0].ac ? "AC" : "Non-AC") + (b.p.lines[0].beds ? " + " + b.p.lines[0].beds + " extra bed" + (b.p.lines[0].beds > 1 ? "s" : "") : "")));
   row("Guests", b.adults + (b.adults > 1 ? " adults" : " adult") + (b.children ? " · " + b.children + (b.children > 1 ? " children" : " child") : ""));
   row("Stay", fmtDen(b.din) + " → " + fmtDen(b.dout));
   y += 20;
@@ -996,7 +995,7 @@ function waText(){
   const b = st.booking;
   return [
     "Sri Ambalavanar Cottage, Mayiladuthurai",
-    "Booking " + b.code + " is CONFIRMED.",
+    "Your booking is CONFIRMED.",
     b.p.lines.map(l => "Room " + l.room + " · " + l.ty.en + " " + (l.ac ? "AC" : "Non-AC") + (l.beds ? " + " + l.beds + " extra bed" + (l.beds > 1 ? "s" : "") : "")).join("\n"),
     "Check-in: " + fmtDen(b.din) + " · Check-out: " + fmtDen(b.dout),
     "Guest: " + b.guest.name,
@@ -1012,7 +1011,7 @@ $("b-wa").addEventListener("click", () => {
   if (!st.files) { toast(t("preparing")); return; }
   const files = [st.files.rcp];
   if (navigator.canShare && navigator.canShare({ files })){
-    navigator.share({ files, text: waText(), title: "Booking " + st.booking.code }).catch(() => {});
+    navigator.share({ files, text: waText(), title: "Booking confirmed" }).catch(() => {});
   } else {
     download(st.files.rcp);
     toast(t("waDesk"));
