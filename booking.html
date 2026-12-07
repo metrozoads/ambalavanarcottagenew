@@ -190,7 +190,10 @@ html[lang="ta"] .title h1{font-size:clamp(22px,3vw,28px);line-height:1.35}
 .utr-row{display:flex;flex-wrap:wrap;gap:10px}
 .shot{display:flex;align-items:center;gap:10px;border:2px dashed #B7DDD9;background:#EEF8F6;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:700;color:#0F766E}
 .okm{color:#16A34A;font-weight:700}.badm{color:#B91C1C;font-weight:700}
-.utr-row input{flex:1 1 220px;font:700 18px var(--font);letter-spacing:.08em;padding:12px;border:1px solid #D7DDE4;border-radius:10px;min-width:0}
+.chk{display:flex;flex-direction:column;gap:6px;font-size:14px}.chk:empty{display:none}
+.chk div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:#F6F8FA}
+.chk div.ok{background:#ECFDF3}.chk div.bad{background:#FEF2F2}.chk b{font-weight:700;overflow-wrap:anywhere;text-align:right}
+.chk .ok b{color:#15803D}.chk .bad b{color:#B91C1C}.chk div.warn b{color:#B45309}
 .safe{background:var(--navy);color:#D5DEE8;border-radius:16px;padding:14px 16px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
 .safe svg{width:22px;height:22px;flex:none;color:#5EEAD4}
 @media (max-width:520px){.qr{width:100%;max-width:260px;height:auto;aspect-ratio:1;margin:0 auto}.pay{padding:18px}}
@@ -301,16 +304,12 @@ s.was{color:#6B7785;font-weight:500;margin-right:2px}
           </div>
         </div>
         <div class="utr">
-          <b style="font-size:16px" data-t="utrH"></b>
-          <span class="small" data-t="utrP"></span>
-          <div class="utr-row">
-            <input id="g-utr" inputmode="numeric" maxlength="22" placeholder="e.g. 432198765012" aria-label="UPI transaction number (UTR)">
-            <button class="btn btn-dark" type="button" id="b-confirm"></button>
-          </div>
-          <b style="font-size:15px;margin-top:4px" data-t="shotH"></b>
+          <b style="font-size:16px" data-t="shotH"></b>
+          <span class="small" data-t="shotP"></span>
           <label class="shot" for="g-shot" id="shotL"></label><input type="file" id="g-shot" accept="image/*" hidden>
-          <span class="small" id="shotMsg"></span>
+          <div class="chk" id="shotMsg" aria-live="polite"></div>
           <span class="err" id="e-utr" hidden></span>
+          <button class="btn btn-dark" type="button" id="b-confirm" hidden></button>
         </div>
       </div>
       <aside class="side" id="side3"></aside>
@@ -371,7 +370,7 @@ const W = {
     badDates:"Check-out must be after check-in.",
     lockOn:"{r} locked for you · {t} left. Other guests see it as \"On hold\".",
     lockPay:"{r} locked for you · {t} left. If time runs out, the room is released for others.",
-    lockOver:"Lock time is over. If you have already paid, enter the UTR now: we confirm it if the room is still free.",
+    lockOver:"Lock time is over. If you have already paid, upload the payment screenshot now: we confirm it if the room is still free.",
     lockOver2:"Lock time is over and {r} was released. Please choose again.",
     h2:"Your details", p2:"Your GST invoice and receipt are made in this name.",
     fName:"Full name (as on ID proof)", fPhone:"Mobile (WhatsApp)", fEmail:"Email ID", fArrive:"Arrival time", fId:"ID proof you will bring",
@@ -385,10 +384,17 @@ const W = {
     payBtn:"Pay {a} with a UPI app", opens:"Opens", orScan:"OR SCAN THIS QR WITH ANY UPI APP", upiId:"UPI ID", copy:"Copy", copied:"Copied",
     amtNote:"Amount: <b>{a}</b> · Note: <b>{c}</b>", qrNote:"The QR already has the amount and your booking number.",
     acOnly:"ground floor rooms are AC", shotH:"Upload the payment screenshot", shotBtn:"⬆ Upload the GPay / PhonePe / Paytm screenshot",
-    shotRead:"Reading the screenshot…", shotOk:"✓ UTR {u} found in the screenshot", shotBad:"✗ {u} is not in the screenshot. Check the UTR or upload a clearer screenshot.",
-    shotNeed:"Upload the payment screenshot. The UTR must be readable in it.", shotLoad:"Could not read the screenshot. Check the internet and try again.",
-    utrH:"After paying, enter the 12-digit UTR / transaction number", utrP:"Find it in your UPI app under this payment (UPI Ref No / UTR). The cottage checks it with the bank.",
-    confirm:"I have paid · Confirm", errUtr:"Enter the 12-digit UTR number from your UPI app.", confirming:"Confirming…",
+    shotRead:"Reading the screenshot…", shotP:"After paying, upload the screenshot of the payment from your UPI app. We read the amount and the UTR from it. If everything matches, your room is booked at once.",
+    shotLoad:"Could not read the screenshot. Check the internet and try again.",
+    cAmt:"Amount", cUtr:"UTR / UPI Ref No", cStat:"Payment status", cPayee:"Paid to", cDate:"Date",
+    vOk:"Successful", vFail:"Failed / pending", vNot:"not seen", vMiss:"not readable",
+    eUtr:"The UTR / UPI Ref No is not readable in this screenshot. Upload the full screenshot of the payment (not cropped, not blurred).",
+    eAmt:"The screenshot shows {x}. Your booking total is {a}. Pay the exact amount and upload that screenshot.",
+    eAmt0:"{a} is not readable in this screenshot. Upload the full screenshot of the payment.",
+    eStat:"This payment is not successful (failed or pending). Upload the screenshot after the payment is successful.",
+    eUsed:"This payment screenshot (UTR {u}) was already used for another booking.",
+    retry:"⬆ Upload another screenshot",
+    confirm:"Confirm booking", confirming:"Booking your room…",
     safe:"You pay straight to the cottage's UPI. We never see your UPI PIN.", editDetails:"← Edit details",
     doneH:"Booked for you: {r}!", doneLine:"{d} · {a} paid by UPI",
     doneNote:"Your payment receipt has been downloaded. Show it and a photo ID at the reception. The tax invoice is given at check-out.",
@@ -397,7 +403,7 @@ const W = {
     waDesk:"Invoice and receipt downloaded. WhatsApp is opening: choose a chat, attach the two PDFs and send.",
     invH:"Tax invoice", rcpH:"Memo receipt", backSite:"← Back to website",
     demo:"Demo mode: room lock is kept only on this device. Connect the database before going live.",
-    confirmErr:"Could not confirm: {e}. Please WhatsApp the cottage on +91 90031 97704 with your UTR.",
+    confirmErr:"Could not confirm: {e}. Please WhatsApp the cottage on +91 90031 97704 with your payment screenshot.",
     preparing:"Preparing your invoice…"
   },
   ta: {
@@ -432,10 +438,17 @@ const W = {
     payBtn:"UPI செயலியில் {a} செலுத்த", opens:"திறக்கும்:", orScan:"அல்லது எந்த UPI செயலியிலும் இந்த QR-ஐ ஸ்கேன் செய்யுங்கள்", upiId:"UPI ID", copy:"நகலெடு", copied:"நகலெடுக்கப்பட்டது",
     amtNote:"தொகை: <b>{a}</b> · குறிப்பு: <b>{c}</b>", qrNote:"QR-ல் தொகையும் முன்பதிவு எண்ணும் ஏற்கனவே உள்ளன.",
     acOnly:"தரைத்தள அறைகள் AC மட்டும்", shotH:"பணம் செலுத்திய screenshot-ஐ பதிவேற்றுங்கள்", shotBtn:"⬆ GPay / PhonePe / Paytm screenshot பதிவேற்ற",
-    shotRead:"Screenshot படிக்கப்படுகிறது…", shotOk:"✓ UTR {u} screenshot-ல் உள்ளது", shotBad:"✗ {u} screenshot-ல் இல்லை. UTR-ஐ சரிபார்க்கவும் அல்லது தெளிவான screenshot பதிவேற்றவும்.",
-    shotNeed:"பணம் செலுத்திய screenshot-ஐ பதிவேற்றுங்கள். அதில் UTR தெரிய வேண்டும்.", shotLoad:"Screenshot-ஐ படிக்க முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
-    utrH:"பணம் செலுத்திய பின் 12 இலக்க UTR / பரிவர்த்தனை எண்ணை உள்ளிடுங்கள்", utrP:"உங்கள் UPI செயலியில் இந்தப் பணம் செலுத்தலின் கீழ் (UPI Ref No / UTR) இருக்கும்.",
-    confirm:"பணம் செலுத்தினேன் · உறுதி செய்", errUtr:"UPI செயலியில் உள்ள 12 இலக்க UTR எண்ணை உள்ளிடுங்கள்.", confirming:"உறுதி செய்கிறது…",
+    shotRead:"Screenshot படிக்கப்படுகிறது…", shotP:"பணம் செலுத்திய பின் UPI செயலியில் உள்ள பணம் செலுத்திய screenshot-ஐ பதிவேற்றுங்கள். அதிலிருந்து தொகையும் UTR-ம் படிக்கப்படும். எல்லாம் சரியாக இருந்தால் உடனே அறை முன்பதிவாகும்.",
+    shotLoad:"Screenshot-ஐ படிக்க முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
+    cAmt:"தொகை", cUtr:"UTR / UPI Ref No", cStat:"பணம் செலுத்திய நிலை", cPayee:"பெறுநர்", cDate:"தேதி",
+    vOk:"வெற்றி", vFail:"தோல்வி / நிலுவை", vNot:"தெரியவில்லை", vMiss:"படிக்க முடியவில்லை",
+    eUtr:"இந்த screenshot-ல் UTR / UPI Ref No படிக்க முடியவில்லை. முழு screenshot-ஐ (வெட்டாமல், மங்கலில்லாமல்) பதிவேற்றுங்கள்.",
+    eAmt:"Screenshot-ல் {x} உள்ளது. உங்கள் முன்பதிவுத் தொகை {a}. சரியான தொகையைச் செலுத்தி அந்த screenshot-ஐ பதிவேற்றுங்கள்.",
+    eAmt0:"இந்த screenshot-ல் {a} படிக்க முடியவில்லை. முழு screenshot-ஐ பதிவேற்றுங்கள்.",
+    eStat:"இந்தப் பணம் செலுத்தல் வெற்றியடையவில்லை (தோல்வி அல்லது நிலுவை). வெற்றியடைந்த பின் screenshot பதிவேற்றுங்கள்.",
+    eUsed:"இந்த screenshot (UTR {u}) ஏற்கனவே வேறு முன்பதிவுக்குப் பயன்படுத்தப்பட்டது.",
+    retry:"⬆ வேறு screenshot பதிவேற்ற",
+    confirm:"முன்பதிவை உறுதி செய்", confirming:"அறை முன்பதிவாகிறது…",
     safe:"நீங்கள் நேரடியாகக் குடிலின் UPI-க்குச் செலுத்துகிறீர்கள். உங்கள் UPI PIN எங்களுக்குத் தெரியாது.", editDetails:"← விவரங்களைத் திருத்த",
     doneH:"{r} உங்களுக்கு முன்பதிவாகிவிட்டது!", doneLine:"{d} · UPI-ல் {a} செலுத்தப்பட்டது",
     doneNote:"உங்கள் பணம் பெற்ற ரசீது பதிவிறக்கப்பட்டது. வரவேற்பில் அதையும் புகைப்பட அடையாள அட்டையையும் காட்டுங்கள். வரி விலைப்பட்டியல் (Tax invoice) அறை காலி செய்யும் போது வழங்கப்படும்.",
@@ -444,7 +457,7 @@ const W = {
     waDesk:"பில்லும் ரசீதும் பதிவிறக்கப்பட்டன. WhatsApp திறக்கிறது: chat-ஐத் தேர்ந்தெடுத்து இரண்டு PDF-களையும் இணைத்து அனுப்புங்கள்.",
     invH:"வரி விலைப்பட்டியல் (Tax invoice)", rcpH:"மெமோ ரசீது (Memo receipt)", backSite:"← இணையதளத்திற்கு",
     demo:"டெமோ முறை: அறை பூட்டு இந்தச் சாதனத்தில் மட்டும். நேரலைக்கு முன் தரவுத்தளத்தை இணைக்கவும்.",
-    confirmErr:"உறுதி செய்ய முடியவில்லை: {e}. உங்கள் UTR-உடன் +91 90031 97704-க்கு WhatsApp செய்யுங்கள்.",
+    confirmErr:"உறுதி செய்ய முடியவில்லை: {e}. பணம் செலுத்திய screenshot-உடன் +91 90031 97704-க்கு WhatsApp செய்யுங்கள்.",
     preparing:"உங்கள் பில் தயாராகிறது…"
   }
 };
@@ -724,7 +737,7 @@ function render(){
     $("upi-id").textContent = S.upiId;
     $("pay-amt").innerHTML = t("amtNote", { a: inr(p.total), c: esc(st.hold.grp) });
     $("b-confirm").innerHTML = st.busy ? `<span class="spin"></span> ${t("confirming")}` : t("confirm");
-    $("b-confirm").disabled = !!st.busy;
+    $("b-confirm").disabled = !!st.busy || !!reading;
     $("side3").innerHTML = summaryCard(false);
     drawQR();
     shotUi();
@@ -796,41 +809,92 @@ $("b-copy").addEventListener("click", () => {
   const done = () => { $("b-copy").textContent = t("copied"); setTimeout(() => { $("b-copy").textContent = t("copy"); }, 2000); };
   if (navigator.clipboard) navigator.clipboard.writeText(S.upiId).then(done, done); else done();
 });
-/* ---------- payment screenshot: the UTR must be readable in it ---------- */
+/* ---------- v27: payment screenshot only: the amount, UTR, status, paid-to and date are read from it ---------- */
 const TESS = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js";
-let shot = null, shotText = "", reading = null, tessP = null;
+var shot = null, reading = null, tessP = null, R = null;   // R = what was read from the screenshot
 const loadTess = () => tessP || (tessP = new Promise((ok, no) => { const x = document.createElement("script"); x.src = TESS; x.onload = ok; x.onerror = () => { tessP = null; no(new Error("load")); }; document.head.appendChild(x); }));
 const norm = v => String(v || "").toUpperCase().replace(/[OQD]/g, "0").replace(/[IL|]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2").replace(/[^A-Z0-9]/g, "");
-const utrNow = () => $("g-utr").value.replace(/\s/g, "").toUpperCase();
-const matched = () => { const u = norm(utrNow()); return !!shot && u.length >= 12 && norm(shotText).includes(u); };
+const digitsOf = v => String(v || "").replace(/[OoQD]/g, "0").replace(/[Il|!]/g, "1").replace(/[^0-9]/g, "");
+// UTR: the 12-digit number next to "UTR" / "UPI Ref No" / "UPI transaction ID" (GPay, PhonePe, Paytm, BHIM, bank apps)
+function findUtr(text){
+  const lines = String(text).split(/\n/), keys = [/\bUTR\b/i, /\bRef(erence)?\b\.?\s*(No|Number|ID)?/i, /UPI\s*(transaction|txn)\s*(ID|No)?/i, /\bRRN\b/i, /transaction\s*(ID|No)/i];
+  for (const k of keys) for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(k); if (!m) continue;
+    for (const part of [lines[i].slice(m.index + m[0].length), lines[i + 1] || ""]) {
+      const d = digitsOf(part.split(/[A-Za-z]{3,}/)[0]);   // stop at the next word
+      if (/^\d{12}$/.test(d)) return d;
+      const x = (part.replace(/[\s-]/g, "").match(/(?<!\d)\d{12}(?!\d)/) || [])[0]; if (x) return x;
+    }
+  }
+  for (const l of lines) { const d = l.replace(/[\s-]/g, ""); if (/^\d{12}$/.test(d)) return d; }
+  return "";
+}
+// amount: the booking total must be in the screenshot (₹ is often read as %, F, 2 or Rs)
+function findAmount(text, total){
+  const toks = String(text).match(/\d[\d,]*(\.\d{1,2})?/g) || [], fmt = Math.round(total).toLocaleString("en-IN");
+  for (const tk of toks) {
+    const v = Number(tk.replace(/,/g, ""));
+    if (Math.abs(v - total) < 1) return { ok: true, v };
+    const w = tk.replace(/\.\d+$/, "");
+    if (w.length === fmt.length + 1 && w.endsWith(fmt) && fmt.includes(",")) return { ok: true, v: total };
+  }
+  const near = String(text).match(/(?:₹|Rs\.?|INR|%|&|F)\s?(\d[\d,]*(?:\.\d{1,2})?)/);
+  return { ok: false, v: near ? Number(near[1].replace(/,/g, "")) : null };
+}
+function findDate(text){
+  const now = new Date(Date.now() + 5.5 * 3600e3), days = [now, new Date(now - 864e5)], M = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+  if (/\btoday\b/i.test(text)) return true;
+  return days.some(d => { const dd = d.getUTCDate(), mm = d.getUTCMonth(), mn = M[mm], yy = String(d.getUTCFullYear());
+    return new RegExp(`(^|[^0-9])0?${dd}(st|nd|rd|th)?[\\s,.-]*${mn}`, "i").test(text) || new RegExp(`${mn}[a-z]*[\\s,.-]*0?${dd}([^0-9]|$)`, "i").test(text)
+      || new RegExp(`(^|[^0-9])0?${dd}[/.-]0?${mm + 1}[/.-](${yy}|${yy.slice(2)})`).test(text); });
+}
+function readShot(text){
+  const p = price(), T = String(text || ""), N = norm(T);
+  const fail = /\b(failed|failure|declined|pending|processing|unsuccessful|cancelled|reversed|refunded)\b/i.test(T);
+  const ok = !fail && /(success|completed|paid|sent|debited)/i.test(T);
+  const amt = findAmount(T, p.total);
+  return { utr: findUtr(T), amt, total: p.total, fail, status: ok,
+    payee: N.includes(norm(String(S.upiId).split("@")[0])) || N.includes(norm("AMBALAVANAR")),
+    date: findDate(T), note: !!(st.hold && st.hold.grp && N.includes(norm(st.hold.grp))) };
+}
+const shotGood = () => R && R.utr && R.amt.ok && !R.fail;
 function shotUi(){
-  $("shotL").textContent = shot ? "🖼 " + shot.name : t("shotBtn");
-  const u = utrNow(), m = $("shotMsg");
-  m.innerHTML = !shot ? "" : reading ? t("shotRead") : !u ? "" : matched() ? `<span class="okm">${esc(t("shotOk", { u }))}</span>` : `<span class="badm">${esc(t("shotBad", { u }))}</span>`;
+  $("shotL").textContent = !shot ? t("shotBtn") : shotGood() || reading ? "🖼 " + shot.name : t("retry");
+  const m = $("shotMsg"), e = $("e-utr");
+  if (!shot) { m.innerHTML = ""; e.hidden = true; $("b-confirm").hidden = true; return; }
+  if (reading || !R) { m.innerHTML = `<div><span>${esc(t("shotRead"))}</span><b><span class="spin"></span></b></div>`; e.hidden = true; $("b-confirm").hidden = true; return; }
+  const row = (cls, k, v) => `<div class="${cls}"><span>${esc(t(k))}</span><b>${v}</b></div>`;
+  m.innerHTML = row(R.amt.ok ? "ok" : "bad", "cAmt", R.amt.ok ? "✓ " + inr(R.total) : "✗ " + (R.amt.v ? inr(R.amt.v) : esc(t("vMiss"))))
+    + row(R.utr ? "ok" : "bad", "cUtr", R.utr ? "✓ " + esc(R.utr) : "✗ " + esc(t("vMiss")))
+    + row(R.fail ? "bad" : R.status ? "ok" : "warn", "cStat", R.fail ? "✗ " + esc(t("vFail")) : R.status ? "✓ " + esc(t("vOk")) : esc(t("vNot")))
+    + row(R.payee ? "ok" : "warn", "cPayee", R.payee ? "✓ " + esc(S.upiName) : esc(t("vNot")))
+    + row(R.date ? "ok" : "warn", "cDate", R.date ? "✓" : esc(t("vNot")));
+  const why = R.fail ? t("eStat") : !R.amt.ok ? (R.amt.v ? t("eAmt", { x: inr(R.amt.v), a: inr(R.total) }) : t("eAmt0", { a: inr(R.total) })) : !R.utr ? t("eUtr") : "";
+  e.hidden = !why; e.textContent = why;
+  $("b-confirm").hidden = !shotGood();
 }
 $("g-shot").addEventListener("change", e => {
-  shot = e.target.files[0] || null; shotText = "";
-  if (shot) reading = loadTess().then(() => window.Tesseract.recognize(shot, "eng")).then(r => { shotText = (r && r.data && r.data.text) || ""; })
-    .catch(() => { toast(t("shotLoad")); }).finally(() => { reading = null; shotUi(); });
-  shotUi();
+  shot = e.target.files[0] || null; R = null; e.target.value = "";
+  if (shot) {
+    const f = shot;
+    reading = loadTess().then(() => window.Tesseract.recognize(f, "eng")).then(r => { if (f === shot) R = readShot((r && r.data && r.data.text) || ""); })
+      .catch(() => { toast(t("shotLoad")); shot = null; })
+      .finally(() => { reading = null; render(); shotUi(); if (shotGood() && !st.busy) book(); });   // all OK -> booked at once
+  }
+  render(); shotUi();
 });
-$("g-utr").addEventListener("input", shotUi);
 function shotB64(){
   return createImageBitmap(shot).then(img => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
     c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
     return c.toDataURL("image/jpeg", 0.82).split(",")[1]; });
 }
-$("b-confirm").addEventListener("click", async () => {
-  const utr = utrNow();
-  const ok = /^\d{12}$/.test(utr) || /^[A-Za-z0-9]{12,22}$/.test(utr);
-  $("e-utr").hidden = ok; $("e-utr").textContent = t("errUtr");
-  if (!ok) { $("g-utr").focus(); return; }
-  if (!shot) { $("e-utr").hidden = false; $("e-utr").textContent = t("shotNeed"); return; }
-  if (reading) { st.busy = true; render(); await reading; st.busy = false; render(); }
-  if (!matched()) { $("e-utr").hidden = false; $("e-utr").textContent = t("shotBad", { u: utr }); shotUi(); return; }
-  let b64 = ""; try { b64 = await shotB64(); } catch (e) { $("e-utr").hidden = false; $("e-utr").textContent = t("shotLoad"); return; }
+async function book(){
+  if (!shotGood() || st.busy) return;
+  const utr = R.utr, e = $("e-utr");
+  let b64 = ""; try { b64 = await shotB64(); } catch (x) { e.hidden = false; e.textContent = t("shotLoad"); return; }
   const p = price();
   const details = Object.assign({}, st.guest, { amount: p.total, lang: LANG, matched: true, shot_b64: b64, shot_type: "image/jpeg",
+    shot_amount: R.amt.ok ? p.total : "", shot_check: { amount: R.amt.ok, payee: R.payee, status: R.status, date: R.date, note: R.note },
     rooms: st.rooms.map(r => ({ room: r.room, ac: r.ac, extra_beds: r.beds, adults: r.adults, children: r.children })),
     ac: st.rooms[0].ac, adults: p.adults, children: p.children, extra_beds: st.rooms[0].beds });
   st.busy = true; render();
@@ -840,17 +904,18 @@ $("b-confirm").addEventListener("click", async () => {
       code: res.code || st.hold.grp, invoice_no: null, receipt_no: res.pay_no || res.receipt_no || ("RCP-" + (res.code || st.hold.grp)), paid_at: res.paid_at || new Date().toISOString(),
       total: Number(res.amount || p.total), rooms: st.rooms.map(r => Object.assign({}, r)), din: st.din, dout: st.dout, adults: p.adults, children: p.children, utr, guest: st.guest, p
     };
-    try { localStorage.setItem("sac-last-booking", JSON.stringify(st.booking)); } catch (e) {}
+    try { localStorage.setItem("sac-last-booking", JSON.stringify(st.booking)); } catch (x) {}
     setStep(4);
     renderDocs().then(() => { download(st.files.rcp); });
   }).catch(err => {
     st.busy = false; render();
     const m = String(err.code || err.message);
-    if (m.includes("UTR_MISMATCH")) { $("e-utr").hidden = false; $("e-utr").textContent = t("shotBad", { u: utr }); return; }
-    $("e-utr").hidden = false;
-    $("e-utr").textContent = m.includes("ROOM_TAKEN") ? t("taken", { r: rText() }) : t("confirmErr", { e: err.message });
+    e.hidden = false;
+    e.textContent = m.includes("UTR_USED") ? t("eUsed", { u: utr }) : m.includes("AMOUNT_MISMATCH") ? t("eAmt0", { a: inr(p.total) })
+      : m.includes("ROOM_TAKEN") ? t("taken", { r: rText() }) : t("confirmErr", { e: err.message });
   });
-});
+}
+$("b-confirm").addEventListener("click", book);
 
 /* ---------- invoice + receipt (canvas → JPEG → PDF, no library) ---------- */
 const logoImg = new Image(); logoImg.src = "logo-180.png";
