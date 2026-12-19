@@ -9,7 +9,7 @@ window.SAC = {
      Put the address of the web app server here (no / at the end), e.g.
      "https://app.sriambalavanarcottage.in"  or  "http://localhost:3000"
      The server's .env must list this website in ALLOWED_ORIGINS. */
-  apiUrl: "https://ambalavanarcottageapp.onrender.com",
+  apiUrl: "https://ambalavanarcottageapp-ttna.onrender.com",
 
   /* --- Payment ------------------------------------------------------- */
   upiId: "EZE0452502@CUB",          // City Union Bank merchant UPI (from the cottage QR stand)
