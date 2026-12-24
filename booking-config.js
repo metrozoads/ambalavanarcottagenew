@@ -9,7 +9,7 @@ window.SAC = {
      Put the address of the web app server here (no / at the end), e.g.
      "https://app.sriambalavanarcottage.in"  or  "http://localhost:3000"
      The server's .env must list this website in ALLOWED_ORIGINS. */
-  apiUrl: "https://ambalavanarcottageapp-fmqa.onrender.com/",
+  apiUrl: "https://ambalavanarcottageapp.onrender.com",
 
   /* --- Payment ------------------------------------------------------- */
   upiId: "EZE0452502@CUB",          // City Union Bank merchant UPI (from the cottage QR stand)
@@ -83,9 +83,14 @@ window.SAC.rpc = function (fn, args) {
    A discount lowers the room rate (not the extra bed) for stays on its dates. */
 window.SAC.discounts = [];
 window.SAC.pctOn = function (type, day) {
-  var p = 0;
-  (window.SAC.discounts || []).forEach(function (d) { if (day >= d.from_day && day <= d.to_day && String(d.types).indexOf(type) >= 0 && Number(d.pct) > p) p = Number(d.pct); });
-  return p;
+  // v28: Weekends discount = Fri / Sat / Sun nights only; on those nights it wins over the every-day %
+  var p = 0, w = -1, dow = new Date(String(day).slice(0, 10) + "T00:00:00Z").getUTCDay(), we = dow === 5 || dow === 6 || dow === 0;
+  (window.SAC.discounts || []).forEach(function (d) {
+    if (!(day >= d.from_day && day <= d.to_day && String(d.types).indexOf(type) >= 0)) return;
+    if (d.weekend) { if (we && Number(d.pct) > w) w = Number(d.pct); }
+    else if (Number(d.pct) > p) p = Number(d.pct);
+  });
+  return w >= 0 ? w : p;
 };
 /* v21: a room can have its own price set by the MD (else the room type price) */
 window.SAC.roomRates = {};
