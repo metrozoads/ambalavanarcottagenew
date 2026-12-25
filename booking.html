@@ -341,7 +341,7 @@ s.was{color:#6B7785;font-weight:500;margin-right:2px}
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="booking-config.js?v=29"></script>
+<script src="booking-config.js?v=30"></script>
 <script src="qr.js"></script>
 <script>
 (function(){
@@ -902,7 +902,7 @@ async function book(){
     st.busy = false; clearInterval(timer);
     st.booking = {
       code: res.code || st.hold.grp, invoice_no: null, receipt_no: res.pay_no || res.receipt_no || ("RCP-" + (res.code || st.hold.grp)), paid_at: res.paid_at || new Date().toISOString(),
-      total: Number(res.amount || p.total), rooms: st.rooms.map(r => Object.assign({}, r)), din: st.din, dout: st.dout, adults: p.adults, children: p.children, utr, guest: st.guest, p
+      total: Number(res.amount || p.total), in_at: res.in_at || null, out_at: res.out_at || null, rooms: st.rooms.map(r => Object.assign({}, r)), din: st.din, dout: st.dout, adults: p.adults, children: p.children, utr, guest: st.guest, p
     };
     try { localStorage.setItem("sac-last-booking", JSON.stringify(st.booking)); } catch (x) {}
     setStep(4);
@@ -1009,7 +1009,17 @@ function drawReceipt(b){
   row("Tax invoice", "Given at check-out");
   row(b.p.lines.length > 1 ? "Rooms" : "Room", (b.p.lines.length > 1 ? b.p.lines.map(l => l.room).join(", ") : b.p.lines[0].room + " · " + b.p.lines[0].ty.en + " " + (b.p.lines[0].ac ? "AC" : "Non-AC") + (b.p.lines[0].beds ? " + " + b.p.lines[0].beds + " extra bed" + (b.p.lines[0].beds > 1 ? "s" : "") : "")));
   row("Guests", b.adults + (b.adults > 1 ? " adults" : " adult") + (b.children ? " · " + b.children + (b.children > 1 ? " children" : " child") : ""));
-  row("Stay", fmtDen(b.din) + " → " + fmtDen(b.dout));
+  // v29: check-in / check-out time under the dates, and when the stay ends
+  const tm = v => new Date(v).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).toUpperCase();
+  const dt = v => new Date(v).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+  txt(g, "Stay", M, y, { s: 22, c: "#5B6878" }); txt(g, fmtDen(b.din) + " → " + fmtDen(b.dout), 1160, y, { w: 700, s: 22, a: "right" });
+  if (b.in_at && b.out_at) { txt(g, tm(b.in_at) + " → " + tm(b.out_at), 1160, y + 32, { w: 600, s: 20, c: "#33414F", a: "right" }); y += 32; }
+  g.fillStyle = "#EEF1F4"; g.fillRect(M, y + 20, 1080, 1); y += 62;
+  if (b.out_at) {
+    g.fillStyle = "#ECFDF3"; g.fillRect(M, y, 1080, 96); g.fillStyle = "#86EFAC"; g.fillRect(M, y, 6, 96);
+    wrap(g, "Your stay is valid until " + tm(b.out_at) + " on " + dt(b.out_at) + ". Check-out after this time will be charged as extra time at the reception.", M + 24, y + 38, 1030, 30, { w: 700, s: 21, c: "#166534" });
+    y += 120;
+  }
   y += 20;
   wrap(g, "Show this receipt and a photo ID at the reception. Stay is 24 hours a night from your check-in time. The tax invoice is given at check-out. For help, WhatsApp " + B.phone + ".", M, y, 1080, 30, { s: 20, c: "#33414F" });
   txt(g, "For " + B.name, 1160, 1560, { w: 700, s: 22, a: "right" });
