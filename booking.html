@@ -73,13 +73,14 @@ html[lang="ta"] .title h1{font-size:clamp(22px,3vw,28px);line-height:1.35}
 @media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
 
 /* dates bar */
-.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;margin-bottom:16px;align-items:end}
+.dates{display:grid;grid-template-columns:1.25fr 1fr 1.25fr 1fr .7fr;gap:10px;padding:12px;margin-bottom:16px;align-items:end}
+.dates .tnote{grid-column:1/-1;font-size:13px;font-weight:600;color:#166534;margin:0}
 .field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted);min-width:0}
 .field input,.field select,.field textarea{font:600 16px var(--font);color:var(--ink);padding:11px 12px;border:1px solid #D7DDE4;border-radius:10px;background:#fff;width:100%;min-width:0}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.18)}
 .nights{font-size:14px;color:var(--muted);font-weight:600;align-self:center}
 .nights b{color:var(--ink);font-size:20px;display:block}
-@media (max-width:520px){.dates{grid-template-columns:repeat(2,minmax(0,1fr))}.nights{grid-column:span 2}}
+@media (max-width:760px){.dates{grid-template-columns:repeat(2,minmax(0,1fr))}.nights{grid-column:span 2}}
 
 /* floor plan */
 .floors{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
@@ -123,6 +124,7 @@ html[lang="ta"] .title h1{font-size:clamp(22px,3vw,28px);line-height:1.35}
 .room:hover{box-shadow:inset 0 0 0 4px var(--free-b)}
 .room.sel{background:var(--teal);box-shadow:inset 0 0 0 2px var(--teal);color:#fff}
 .room.booked{box-shadow:none;background:repeating-linear-gradient(45deg,#EEF1F4 0 8px,#F7F8FA 8px 16px);color:#8A95A3;cursor:not-allowed;box-shadow:none}
+.room.booked small.tm{white-space:normal;line-height:1.2;color:#B45309;font-weight:700}
 .room.hold{box-shadow:inset 0 0 0 2px var(--hold-b);background:var(--hold);color:var(--hold-i);cursor:not-allowed}
 .room.loading{opacity:.5}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;font-weight:600;padding:12px 14px;margin-bottom:16px}
@@ -247,8 +249,11 @@ s.was{color:#6B7785;font-weight:500;margin-right:2px}
     <div class="title"><h1 id="h1" data-t="h1"></h1><p data-t="p1"></p></div>
     <div class="card dates">
       <label class="field"><span data-t="checkin"></span><input type="date" id="d-in"></label>
+      <label class="field"><span data-t="inTime"></span><select id="t-in"></select></label>
       <label class="field"><span data-t="checkout"></span><input type="date" id="d-out"></label>
+      <label class="field"><span data-t="outTime"></span><select id="t-out"></select></label>
       <div class="nights" id="nights"></div>
+      <p class="tnote" id="tnote"></p>
     </div>
     <div class="card legend">
       <span><i style="background:var(--free);border:2px solid var(--free-b)"></i><em style="font-style:normal" data-t="lgFree"></em></span>
@@ -341,7 +346,7 @@ s.was{color:#6B7785;font-weight:500;margin-right:2px}
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="booking-config.js?v=30"></script>
+<script src="booking-config.js?v=31"></script>
 <script src="qr.js"></script>
 <script>
 (function(){
@@ -357,6 +362,8 @@ const W = {
     st1:"Choose room", st2:"Your details", st3:"Pay", st4:"Confirmed",
     h1:"Choose your room", p1:"Pick a green room on the floor plan. Grey rooms are booked; orange rooms are being paid for by another guest right now.",
     checkin:"Check-in", checkout:"Check-out", night:"night", nights:"nights",
+    inTime:"Check-in time", outTime:"Check-out time", freeFrom:"Free from {t}", freeTill:"Free only till {t}",
+    tNote:"Your room is yours from {a} to {b}. Grey rooms with a time are taken at the time you picked: choose another time or room.",
     lgFree:"Free", lgSel:"Your choice", lgHold:"On hold (someone is paying)", lgBooked:"Booked",
     left:"LEFT", right:"RIGHT", corridor:"CORRIDOR", stairs:"STAIRS", reception:"RECEPTION", stairsUp:"STAIRS FROM RECEPTION", entrance:"ENTRANCE ▶", hk:"Housekeeping", shop:"Photo shop", swipe:"Swipe sideways to see all rooms →", upStairs:"Up the stairs from reception", endCorr:"End of corridor",
     free:"free", of:"of", from:"from", selected:"selected", booked:"Booked", onhold:"On hold",
@@ -411,6 +418,8 @@ const W = {
     st1:"அறை தேர்வு", st2:"உங்கள் விவரம்", st3:"பணம் செலுத்த", st4:"உறுதி",
     h1:"உங்கள் அறையைத் தேர்ந்தெடுங்கள்", p1:"தள வரைபடத்தில் பச்சை அறையைத் தொடுங்கள். சாம்பல் = முன்பதிவானது; ஆரஞ்சு = வேறொருவர் இப்போது பணம் செலுத்துகிறார்.",
     checkin:"வருகை தேதி", checkout:"புறப்படும் தேதி", night:"இரவு", nights:"இரவுகள்",
+    inTime:"வருகை நேரம்", outTime:"புறப்படும் நேரம்", freeFrom:"{t} முதல் காலி", freeTill:"{t} வரை மட்டும் காலி",
+    tNote:"உங்கள் அறை {a} முதல் {b} வரை. நேரம் காட்டும் சாம்பல் அறைகள் நீங்கள் தேர்ந்த நேரத்தில் காலி இல்லை: வேறு நேரம் அல்லது அறையைத் தேர்வு செய்யுங்கள்.",
     lgFree:"காலி", lgSel:"உங்கள் தேர்வு", lgHold:"பிடிப்பில் (பணம் செலுத்துகிறார்)", lgBooked:"முன்பதிவானது",
     left:"இடது", right:"வலது", corridor:"நடைபாதை", stairs:"படிக்கட்டு", reception:"வரவேற்பு", stairsUp:"வரவேற்பிலிருந்து படிக்கட்டு", entrance:"நுழைவு ▶", hk:"வீட்டுப் பராமரிப்பு", shop:"போட்டோ கடை", swipe:"எல்லா அறைகளையும் பார்க்க பக்கவாட்டில் தள்ளுங்கள் →", upStairs:"வரவேற்பிலிருந்து மாடிக்கு", endCorr:"நடைபாதை முடிவில்",
     free:"காலி", of:"/", from:"முதல்", selected:"தேர்வு", booked:"முன்பதிவானது", onhold:"பிடிப்பில்",
@@ -491,6 +500,25 @@ const rText = list => { const l = (list || st.rooms).map(r => r.room || r); retu
 const isG = no => String(no)[0] === "G";   // ground floor rooms are AC only
 function addRoom(no){ const ty = S.types[S.typeOf(no)]; st.rooms.push({ room: no, ac: st.ac || isG(no), beds: 0, adults: ty.adults, children: 0 }); st.rooms = sortR(st.rooms); }
 st.dout = qs.get("out") > st.din ? qs.get("out") : addDays(st.din, 1);
+/* v55: check-in / check-out TIME (cottage time, IST). Rooms are free or busy by time. Check-out is not later than the check-in time (24 h a night). */
+const SLOTS = [...Array(48)].map((_, i) => String(Math.floor(i / 2)).padStart(2, "0") + ":" + (i % 2 ? "30" : "00"));
+const istNow = () => { const d = new Date(Date.now() + 330 * 6e4); return { day: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() }; };
+const nowSlot = () => { const n = istNow(), k = Math.ceil((n.min + 1) / 30) * 30; return k >= 1440 ? null : SLOTS[k / 30]; };
+const tLbl = hm => { const [h, m] = hm.split(":").map(Number); return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + " " + (h < 12 ? "AM" : "PM"); };
+const tsAt = (d, hm) => `${d}T${hm}:00+05:30`;
+const inSlots = () => st.din === istNow().day ? SLOTS.filter(x => x >= (nowSlot() || "99")) : SLOTS;
+const outSlots = () => SLOTS.filter(x => x <= st.tin);
+const tsLbl = ts => { const d = new Date(new Date(ts).getTime() + 330 * 6e4), day = d.toISOString().slice(0, 10), hm = d.toISOString().slice(11, 16);
+  return (day === st.din ? "" : fmtD(day, { day: "numeric", month: "short" }) + " ") + tLbl(hm); };
+st.tin = "12:00"; st.tout = "12:00"; st.info = {};
+if (st.din === istNow().day && !nowSlot()) { st.din = addDays(st.din, 1); if (!(st.dout > st.din)) st.dout = addDays(st.din, 1); }
+function fixTimes(){
+  const ins = inSlots(); if (!ins.includes(st.tin)) st.tin = st.din === istNow().day ? ins[0] : "12:00";
+  const outs = outSlots(); if (!outs.includes(st.tout)) st.tout = st.tin;
+  $("t-in").innerHTML = ins.map(x => `<option value="${x}" ${x === st.tin ? "selected" : ""}>${tLbl(x)}</option>`).join("");
+  $("t-out").innerHTML = outs.map(x => `<option value="${x}" ${x === st.tout ? "selected" : ""}>${tLbl(x)}</option>`).join("");
+}
+const inAt = () => tsAt(st.din, st.tin), outAt = () => tsAt(st.dout, st.tout);
 
 const baseOf = (tk, ac, no) => S.baseOf ? S.baseOf(tk, ac, no) : (ac ? S.types[tk].ac : S.types[tk].nonac);   // v21: room's own price
 const rateOn = (tk, ac, day, no) => S.rateOn ? S.rateOn(tk, ac, day, no) : baseOf(tk, ac, no);
@@ -530,12 +558,13 @@ const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) 
 
 const DB = {
   status(din, dout){
-    if (S.live()) return S.rpc("room_status", { p_in: din, p_out: dout }).then(rows => { const m = {}; (rows || []).forEach(r => { m[r.room] = r.state; }); return m; });
+    if (S.live()) return S.rpc("room_status", { p_in: din, p_out: dout, p_in_at: inAt(), p_out_at: outAt() }).then(rows => { const m = {}; st.info = {};
+      (rows || []).forEach(r => { m[r.room] = r.state; if (r.free_from || r.free_till) st.info[r.room] = { from: r.free_from, till: r.free_till }; }); return m; });
     const m = {}; activeDemo().forEach(b => { if (overlap(din, dout, b.check_in, b.check_out)) m[b.room] = b.status === "paid" ? "booked" : "hold"; });
     return Promise.resolve(m);
   },
   hold(rooms, din, dout){
-    if (S.live()) return S.rpc("hold_rooms", { p_rooms: rooms, p_in: din, p_out: dout });
+    if (S.live()) return S.rpc("hold_rooms", { p_rooms: rooms, p_in: din, p_out: dout, p_in_at: inAt(), p_out_at: outAt() });
     if (activeDemo().some(b => rooms.includes(b.room) && overlap(din, dout, b.check_in, b.check_out))) return Promise.reject(Object.assign(new Error("ROOM_TAKEN"), { code: "ROOM_TAKEN" }));
     const all = demoAll(), until = new Date(Date.now() + S.holdMinutes * 6e4).toISOString(), holds = [];
     let grp = null;
@@ -599,9 +628,10 @@ function roomBtn(no){
   const s = st.status[no], ty = S.types[S.typeOf(no)];
   const sel = picked(no);
   const cls = s === "booked" ? "booked" : s === "hold" ? "hold" : sel ? "sel" : "";
-  const label = s === "booked" ? t("booked") : s === "hold" ? t("onhold") : sel ? "✓ " + t("selected") : priceLbl(S.typeOf(no), st.ac || isG(no), false, no);
+  const inf = s === "booked" && st.info[no];
+  const label = inf ? (inf.from ? t("freeFrom", { t: tsLbl(inf.from) }) : t("freeTill", { t: tsLbl(inf.till) })) : s === "booked" ? t("booked") : s === "hold" ? t("onhold") : sel ? "✓ " + t("selected") : priceLbl(S.typeOf(no), st.ac || isG(no), false, no);
   const dis = s ? "disabled" : "";
-  return `<button type="button" class="room ${cls} ${st.loading ? "loading" : ""}" data-room="${no}" ${dis} aria-pressed="${sel}" aria-label="${t("room")} ${no}, ${esc(ty[LANG])}, ${esc(label)}"><b>${no}</b><small>${esc(ty[LANG])}</small><small>${esc(label)}</small></button>`;
+  return `<button type="button" class="room ${cls} ${st.loading ? "loading" : ""}" data-room="${no}" ${dis} aria-pressed="${sel}" aria-label="${t("room")} ${no}, ${esc(ty[LANG])}, ${esc(label)}"><b>${no}</b><small>${esc(ty[LANG])}</small><small${inf ? ' class="tm"' : ""}>${esc(label)}</small></button>`;
 }
 function renderFloors(){
   const cell = c => S.isRoom(c) ? roomBtn(c)
@@ -639,7 +669,7 @@ function summaryCard(withSeg){
     ${one ? `<img src="${p.lines[0].ty.photo}" alt="">` : ""}
     <div class="sum-b">
       ${one ? "" : `<div class="row" style="align-items:baseline"><h3>${rText()}</h3><span>${st.rooms.length} / ${MAXR}</span></div>`}
-      <span style="color:#33414F;font-size:14px">${fmtD(st.din, { day: "numeric", month: "short" })} → ${fmtD(st.dout, { day: "numeric", month: "short" })} · ${nights}</span>
+      <span style="color:#33414F;font-size:14px">${fmtD(st.din, { day: "numeric", month: "short" })} ${tLbl(st.tin)} → ${fmtD(st.dout, { day: "numeric", month: "short" })} ${tLbl(st.tout)} · ${nights}</span>
       ${p.lines.map(roomBox).join("")}
       <div class="hr"></div>
       ${st.step > 1 ? `<div class="row"><span>${t("guests")}</span><b>${p.adults} + ${p.children}</b></div>` : ""}
@@ -657,6 +687,8 @@ function summaryCard(withSeg){
 function renderNights(){
   const ok = st.dout > st.din, n = ok ? nightsOf(st.din, st.dout) : 0;
   $("nights").innerHTML = ok ? `<b>${n}</b>${n > 1 ? t("nights") : t("night")}` : `<span class="err">${t("badDates")}</span>`;
+  fixTimes();
+  $("tnote").textContent = ok ? t("tNote", { a: fmtD(st.din, { day: "numeric", month: "short" }) + " " + tLbl(st.tin), b: fmtD(st.dout, { day: "numeric", month: "short" }) + " " + tLbl(st.tout) }) : "";
 }
 
 /* ---------- STEP 2 ---------- */
@@ -755,6 +787,8 @@ $("d-in").min = $("d-out").min = today;
 $("d-in").value = st.din; $("d-out").value = st.dout;
 $("d-in").addEventListener("change", e => { st.din = e.target.value || today; if (!(st.dout > st.din)) { st.dout = addDays(st.din, 1); $("d-out").value = st.dout; } $("d-out").min = addDays(st.din, 1); loadStatus(); });
 $("d-out").addEventListener("change", e => { st.dout = e.target.value; loadStatus(); });
+$("t-in").addEventListener("change", e => { const was = st.tin; st.tin = e.target.value; if (st.tout === was || st.tout > st.tin) st.tout = st.tin; loadStatus(); });
+$("t-out").addEventListener("change", e => { st.tout = e.target.value; loadStatus(); });
 
 document.addEventListener("click", e => {
   const rb = e.target.closest(".room[data-room]");
@@ -776,6 +810,7 @@ document.addEventListener("click", e => {
 function doHold(){
   if (!st.rooms.length || st.busy) return;
   if (!(st.dout > st.din)) { toast(t("badDates")); return; }
+  const tin0 = st.tin; fixTimes(); if (st.tin !== tin0) { loadStatus(); return; }   // v55: a time already past -> pick again
   st.busy = true; render();
   DB.hold(st.rooms.map(r => r.room), st.din, st.dout).then(h => {
     st.busy = false; st.hold = h;
