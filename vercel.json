@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/cal/:file", "destination": "https://ambalavanarcottageapp-fmqa.onrender.com/cal/:file" }
+  ]
+}
